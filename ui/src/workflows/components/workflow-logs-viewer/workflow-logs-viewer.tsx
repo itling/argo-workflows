@@ -11,6 +11,7 @@ import {InfoIcon, WarningIcon} from '../../../shared/components/fa-icons';
 import {Links} from '../../../shared/components/links';
 import {Context} from '../../../shared/context';
 import debounce from '../../../shared/debounce';
+import {displayTimeZone, logTime} from '../../../shared/display-time';
 import * as models from '../../../shared/models';
 import {execSpec} from '../../../shared/models';
 import {getPodName, getTemplateNameFromNode} from '../../../shared/pod-name';
@@ -21,8 +22,8 @@ import {FullHeightLogsViewer} from './full-height-logs-viewer';
 import {extractJsonValue, JsonLogsFieldSelector, SelectedJsonFields} from './json-logs-field-selector';
 
 const TZ_LOCALSTORAGE_KEY = 'DEFAULT_TZ';
-const DEFAULT_TZ = process.env.DEFAULT_TZ || 'UTC';
-const timezones = Intl.supportedValuesOf('timeZone');
+const DEFAULT_TZ = displayTimeZone;
+const timezones = ['UTC', ...Intl.supportedValuesOf('timeZone')];
 
 interface WorkflowLogsViewerProps {
     workflow: models.Workflow;
@@ -34,45 +35,6 @@ interface WorkflowLogsViewerProps {
 
 function identity<T>(value: T) {
     return () => value;
-}
-
-// USED FOR MANUAL TESTING
-// const timeSpammer:Observable<string> = new Observable((subscriber) => {
-//   setInterval(() => {
-//     subscriber.next('time="2022-11-27T04:07:37.291Z" level=info msg="running spammer" argo=true\n');
-//   }, 2000);
-// });
-
-interface ParsedTime {
-    quoted: string;
-    fullstring: string;
-}
-// extract the time field from a string
-function parseTime(formattedString: string): undefined | ParsedTime {
-    const re = new RegExp('time="(.*?)"');
-    const table = re.exec(formattedString);
-    if (table === null || table.length !== 2) {
-        return undefined;
-    }
-    return {quoted: table[1], fullstring: table[0]};
-}
-
-function parseAndTransform(formattedString: string, timeZone: string) {
-    const maybeTime = parseTime(formattedString);
-    if (maybeTime === undefined) {
-        return formattedString;
-    }
-
-    try {
-        // hack to get a local ISO time: en-CA locale is very close to ISO (https://en.wikipedia.org/wiki/Date_and_time_notation_in_Canada)
-        const newTime = new Date(maybeTime.quoted).toLocaleString('en-CA', {timeZone, hour12: false}).replace(', ', 'T');
-        const shortTz = new Date().toLocaleTimeString('en-US', {timeZone, timeZoneName: 'short'}).split(' ')[2];
-        const newFormattedTime = `time="${newTime} ${shortTz}"`;
-        const newFormattedString = formattedString.replace(maybeTime.fullstring, newFormattedTime);
-        return newFormattedString;
-    } catch {
-        return formattedString;
-    }
 }
 
 export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, container, archived}: WorkflowLogsViewerProps) {
@@ -136,13 +98,13 @@ export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, con
                 }
                 return x;
             }),
-            map((x: string) => parseAndTransform(x, timezone)),
+            map((x: string) => logTime(x, timezone)),
             publishReplay(),
             refCount()
         );
 
         // const source = timeSpammer.pipe(
-        //   map((x)=> parseAndTransform(x, timezone)),
+        //   map((x)=> logTime(x, timezone)),
         //   publishReplay(),
         //   refCount()
         // );

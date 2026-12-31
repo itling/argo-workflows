@@ -16,6 +16,7 @@ import eventSources from './event-sources';
 import help from './help';
 import {tr} from './i18n';
 import {LanguageSwitch} from './i18n/language-switch';
+import {sidebarVersion} from './i18n/sidebar-version';
 import login from './login';
 import {ModalSwitch} from './modals/modal-switch';
 import plugins from './plugins';
@@ -167,7 +168,9 @@ export function AppRouter({popupManager, history, notificationsManager}: {popupM
                         ]}
                         version={() => (
                             <>
-                                {version ? version.version : 'unknown'}
+                                <span className='sidebar-version' title={version?.version}>
+                                    {version?.version ? sidebarVersion(version.version) : '…'}
+                                </span>
                                 <LanguageSwitch />
                             </>
                         )}

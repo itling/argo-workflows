@@ -3,6 +3,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {fromEvent, interval, Subscription} from 'rxjs';
 
 import {tr} from '../../../i18n';
+import {formatTime} from '../../../shared/display-time';
 import * as models from '../../../shared/models';
 import {shortNodeName} from '../../utils';
 
@@ -24,10 +25,7 @@ function dateDiff(dateLikeA: string | number, dateLikeB: string | number): numbe
 }
 
 function hhMMFormat(dateLike: string | number): string {
-    const date = new Date(dateLike);
-    // timeString format is '00:59:00 GMT-0500 (Eastern Standard Time)', hh:MM is '00:59'
-    const parts = date.toTimeString().split(':');
-    return parts[0] + ':' + parts[1];
+    return formatTime(dateLike).slice(11, 16);
 }
 
 export function WorkflowTimeline(props: WorkflowTimelineProps) {

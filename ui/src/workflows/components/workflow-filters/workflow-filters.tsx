@@ -14,6 +14,7 @@ import {DropDown} from '../../../shared/components/dropdown/dropdown';
 import {InputFilter} from '../../../shared/components/input-filter';
 import {NamespaceFilter} from '../../../shared/components/namespace-filter';
 import {TagsInput} from '../../../shared/components/tags-input/tags-input';
+import {pickerDay, shanghaiMidnight} from '../../../shared/display-time';
 import * as models from '../../../shared/models';
 import {WorkflowPhase} from '../../../shared/models';
 import {getUniqueNamespaces} from '../../../shared/namespaces';
@@ -155,30 +156,40 @@ export function WorkflowFilters(props: WorkflowFilterProps) {
                     <CheckboxFilter selected={props.phases} onChange={props.setPhases} items={phaseItems} type='phase' />
                 </div>
                 <div className='columns small-5 xlarge-12'>
-                    <p className='wf-filters-container__title'>{tr('Created Since')}</p>
+                    <p className='wf-filters-container__title'>
+                        {tr('Created Since')} (UTC+8){' '}
+                        <button type='button' className='wf-date-today' onClick={() => props.setCreatedAfter(shanghaiMidnight(pickerDay(new Date())))}>
+                            {tr('Today')}
+                        </button>
+                    </p>
                     <div className='wf-filters-container__content'>
                         <DatePicker
-                            selected={props.createdAfter}
-                            onChange={props.setCreatedAfter}
+                            selected={pickerDay(props.createdAfter)}
+                            openToDate={pickerDay(props.createdAfter || new Date())}
+                            onChange={(day: Date | null) => props.setCreatedAfter(shanghaiMidnight(day))}
                             placeholderText={tr('From')}
                             locale={chinese ? zhCN : undefined}
                             dateFormat={chinese ? 'yyyy-MM-dd' : 'dd MMM yyyy'}
-                            todayButton={tr('Today')}
                             className='argo-field argo-textarea'
                         />
                         <a onClick={() => props.setCreatedAfter(undefined)}>
                             <i className='fa fa-times-circle' />
                         </a>
                     </div>
-                    <p className='wf-filters-container__title'>{tr('Finished Before')}</p>
+                    <p className='wf-filters-container__title'>
+                        {tr('Finished Before')} (UTC+8){' '}
+                        <button type='button' className='wf-date-today' onClick={() => props.setFinishedBefore(shanghaiMidnight(pickerDay(new Date())))}>
+                            {tr('Today')}
+                        </button>
+                    </p>
                     <div className='wf-filters-container__content'>
                         <DatePicker
-                            selected={props.finishedBefore}
-                            onChange={props.setFinishedBefore}
+                            selected={pickerDay(props.finishedBefore)}
+                            openToDate={pickerDay(props.finishedBefore || new Date())}
+                            onChange={(day: Date | null) => props.setFinishedBefore(shanghaiMidnight(day))}
                             placeholderText={tr('To')}
                             locale={chinese ? zhCN : undefined}
                             dateFormat={chinese ? 'yyyy-MM-dd' : 'dd MMM yyyy'}
-                            todayButton={tr('Today')}
                             className='argo-field argo-textarea'
                         />
                         <a onClick={() => props.setFinishedBefore(undefined)}>

@@ -49,3 +49,25 @@ html:lang(zh-CN) {
 .argo-table-list {
     padding-bottom: 4px;
 }
+
+.nav-bar .nav-bar__version {
+    margin: 0 -5px;
+
+    .sidebar-version {
+        display: block;
+        font-size: 12px;
+        line-height: 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: help;
+    }
+}
+.shanghai-time {
+    white-space: normal;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+}
+.workflows-list__timestamp .shanghai-time {
+    font-size: 12px;
+}

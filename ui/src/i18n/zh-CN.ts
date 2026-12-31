@@ -503,7 +503,7 @@ export const messages: Record<string, string> = {
     'dependency order': '依赖顺序',
     'Check All': '全选',
     'Switch to relative time format': '切换到相对时间',
-    'Switch to ISO time format': '切换到 ISO 时间',
+    'Show Beijing time (UTC+8)': '显示北京时间（UTC+8）',
     'Archived': '已归档',
     'Persisted': '已持久化',
     'Container': '容器',

@@ -37,3 +37,12 @@
 #top-bar__filter-list {
     column-count: 1;
 }
+
+.wf-date-today {
+    border: 0;
+    background: transparent;
+    color: #007881;
+    cursor: pointer;
+    padding: 0 3px;
+    font-size: 12px;
+}

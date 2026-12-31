@@ -73,7 +73,6 @@ const config = {
     },
     plugins: [
         new webpack.DefinePlugin({
-            'process.env.DEFAULT_TZ': JSON.stringify('UTC'),
             'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
             'SYSTEM_INFO': JSON.stringify({
                 version: process.env.VERSION || 'latest'

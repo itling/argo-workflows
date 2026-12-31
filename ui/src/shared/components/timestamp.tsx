@@ -2,6 +2,7 @@ import {Ticker} from 'argo-ui/src/components/ticker';
 import * as React from 'react';
 
 import {tr} from '../../i18n';
+import {formatTime} from '../display-time';
 import {ago} from '../duration';
 import useTimestamp, {TIMESTAMP_KEYS} from '../use-timestamp';
 import {Tooltip} from './tooltip';
@@ -20,16 +21,18 @@ export function Timestamp({date, timestampKey, displayLocalDateTime, displayISOF
 
     if (date === null || date === undefined) return <span>-</span>;
 
+    const absolute = formatTime(date);
+    if (absolute === '-') return <span>-</span>;
     return (
         <span>
-            <span title={date.toString()}>
+            <span title={absolute + ' UTC+8'}>
                 {displayISOFormatValue ? (
-                    new Date(date.toString()).toISOString()
+                    <time className='shanghai-time'>{absolute}</time>
                 ) : (
                     <>
                         {displayLocalDateTime ? (
                             <>
-                                {new Date(date.toString()).toLocaleString()} (<Ticker intervalMs={1000}>{() => ago(new Date(date))}</Ticker>)
+                                {absolute} (<Ticker intervalMs={1000}>{() => ago(new Date(date))}</Ticker>)
                             </>
                         ) : (
                             <Ticker intervalMs={1000}>{() => ago(new Date(date))}</Ticker>
@@ -44,7 +47,7 @@ export function Timestamp({date, timestampKey, displayLocalDateTime, displayISOF
 
 export function TimestampSwitch({storedDisplayISOFormat, setStoredDisplayISOFormat}: {storedDisplayISOFormat: boolean; setStoredDisplayISOFormat: (value: boolean) => void}) {
     return (
-        <Tooltip content={storedDisplayISOFormat ? tr('Switch to relative time format') : tr('Switch to ISO time format')}>
+        <Tooltip content={storedDisplayISOFormat ? tr('Switch to relative time format') : tr('Show Beijing time (UTC+8)')}>
             <a>
                 <i
                     className={'fa fa-clock'}

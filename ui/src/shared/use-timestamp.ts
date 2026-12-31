@@ -27,11 +27,11 @@ const storage = new ScopedLocalStorage('Timestamp');
 
 // key is used to store the preference in local storage
 const useTimestamp = (timestampKey: TIMESTAMP_KEYS): [boolean, (value: boolean) => void] => {
-    const [storedDisplayISOFormat, setStoredDisplayISOFormat] = useState<boolean>(storage.getItem(`displayISOFormat-${timestampKey}`, false));
+    const [storedDisplayISOFormat, setStoredDisplayISOFormat] = useState<boolean>(storage.getItem(`displayISOFormat-${timestampKey}`, true));
 
     const handleStoredDisplayISOFormatChange = (value: boolean) => {
         setStoredDisplayISOFormat(value);
-        storage.setItem(`displayISOFormat-${timestampKey}`, value, false);
+        storage.setItem(`displayISOFormat-${timestampKey}`, value, true);
     };
 
     return [storedDisplayISOFormat, handleStoredDisplayISOFormatChange];
