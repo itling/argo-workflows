@@ -1,6 +1,7 @@
 import * as kubernetes from 'argo-ui/src/models/kubernetes';
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {Timestamp} from '../shared/components/timestamp';
 import {ConditionsPanel} from '../shared/conditions-panel';
 import {CronWorkflowSpec, CronWorkflowStatus} from '../shared/models';
@@ -16,9 +17,9 @@ export function CronWorkflowStatusViewer({spec, status}: {spec: CronWorkflowSpec
         <div className='white-box'>
             <div className='white-box__details'>
                 {[
-                    {title: 'Active', value: status.active ? getCronWorkflowActiveWorkflowList(status.active) : <i>No Workflows Active</i>},
+                    {title: tr('Active'), value: status.active ? getCronWorkflowActiveWorkflowList(status.active) : <i>{tr('No Workflows Active')}</i>},
                     {
-                        title: 'Schedules',
+                        title: tr('Schedules'),
                         value: spec.schedules.map(schedule => (
                             <>
                                 <code>{schedule}</code> <PrettySchedule schedule={schedule} />
@@ -26,8 +27,8 @@ export function CronWorkflowStatusViewer({spec, status}: {spec: CronWorkflowSpec
                             </>
                         ))
                     },
-                    {title: 'Last Scheduled Time', value: <Timestamp date={status.lastScheduledTime} timestampKey={TIMESTAMP_KEYS.CRON_WORKFLOW_STATUS_LAST_SCHEDULED} />},
-                    {title: 'Conditions', value: <ConditionsPanel conditions={status.conditions} />}
+                    {title: tr('Last Scheduled Time'), value: <Timestamp date={status.lastScheduledTime} timestampKey={TIMESTAMP_KEYS.CRON_WORKFLOW_STATUS_LAST_SCHEDULED} />},
+                    {title: tr('Conditions'), value: <ConditionsPanel conditions={status.conditions} />}
                 ].map(attr => (
                     <div className='row white-box__details-row' key={attr.title}>
                         <div className='columns small-3'>{attr.title}</div>

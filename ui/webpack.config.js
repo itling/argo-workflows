@@ -31,12 +31,18 @@ const config = {
     devtool: isProd ? 'source-map' : 'eval-source-map',
 
     resolve: {
+        alias: {'workflow-i18n': require('path').resolve(__dirname, 'src/i18n')},
         extensions: ['.ts', '.tsx', '.js', '.json', '.ttf'],
         fallback: {fs: false} // ignore `node:fs` on front-end
     },
 
     module: {
         rules: [
+            {
+                enforce: 'pre',
+                test: /[\\/]argo-ui[\\/]src[\\/]components[\\/].*\.tsx$/,
+                loader: require.resolve('./shared-labels-loader')
+            },
             {
                 test: /\.tsx?$/,
                 loader: 'esbuild-loader'

@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../../i18n';
 import * as models from '../../../shared/models';
 import {labels} from '../../../shared/models';
 
@@ -17,20 +18,21 @@ export function WorkflowCreatorInfo(props: WorkflowCreatorInfoProps) {
         const creatorInfoMap = new Map<string, [string, string]>([
             ['Name', [labels.creator, w.metadata.labels[labels.creator]]],
             ['Email', [labels.creatorEmail, w.metadata.labels[labels.creatorEmail]]],
-            ['Preferred username', [labels.creatorPreferredUsername, w.metadata.labels[labels.creatorPreferredUsername]]]
+            [tr('Preferred username'), [labels.creatorPreferredUsername, w.metadata.labels[labels.creatorPreferredUsername]]]
         ]);
         creatorInfoMap.forEach((value: [string, string], key: string) => {
             const [searchKey, searchValue] = value;
             if (searchValue !== '' && searchValue !== undefined) {
                 creatorLabels.push(
                     <div
-                        title={`List workflows created by ${key}=${searchValue}`}
+                        title={tr('List workflows created by {}={}', key, searchValue)}
                         className='tag'
                         key={`${w.metadata.uid}-${key}`}
                         onClick={async e => {
                             e.preventDefault();
                             props.onChange(searchKey, searchValue);
-                        }}>
+                        }}
+                    >
                         <div className='key'>{key}</div>
                         <div className='value'>{searchValue}</div>
                     </div>
@@ -38,7 +40,7 @@ export function WorkflowCreatorInfo(props: WorkflowCreatorInfoProps) {
             }
         });
     } else {
-        creatorLabels.push(<div key={`${w.metadata.uid}- `}> No creator information </div>);
+        creatorLabels.push(<div key={`${w.metadata.uid}- `}> {tr('No creator information')} </div>);
     }
     return <div className='wf-row-creator-labels'>{creatorLabels}</div>;
 }

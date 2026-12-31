@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {InlineTable} from '../../../shared/components/inline-table/inline-table';
 import {Loading} from '../../../shared/components/loading';
 import {SuspenseReactMarkdownGfm} from '../../../shared/components/suspense-react-markdown-gfm';
@@ -41,16 +42,16 @@ export function WorkflowDrawer(props: WorkflowDrawerProps) {
         <div className='workflow-drawer'>
             {!wf.status || !wf.status.message ? null : (
                 <div className='workflow-drawer__section workflow-drawer__message'>
-                    <div className='workflow-drawer__title workflow-drawer__message--label'>MESSAGE</div>
+                    <div className='workflow-drawer__title workflow-drawer__message--label'>{tr('MESSAGE')}</div>
                     <div className='workflow-drawer__message--content'>{wf.status.message}</div>
                 </div>
             )}
             <div className='workflow-drawer__section'>
-                <div className='workflow-drawer__title'>NAME</div>
+                <div className='workflow-drawer__title'>{tr('NAME')}</div>
                 <div className='workflow-drawer__labels'>{wf.metadata.name}</div>
                 {!props.hasAnnotation ? null : (
                     <div className='workflow-drawer__section'>
-                        <div className='workflow-drawer__title'>DESCRIPTION</div>
+                        <div className='workflow-drawer__title'>{tr('DESCRIPTION')}</div>
                         <div className='workflow-drawer__description'>
                             <SuspenseReactMarkdownGfm markdown={props.title} aria-valuetext={props.title} />
                             <div className='workflow-drawer__description--content'>
@@ -62,7 +63,7 @@ export function WorkflowDrawer(props: WorkflowDrawerProps) {
             </div>
             {!wf.status || !wf.status.conditions ? null : (
                 <div className='workflow-drawer__section'>
-                    <div className='workflow-drawer__title'>CONDITIONS</div>
+                    <div className='workflow-drawer__title'>{tr('CONDITIONS')}</div>
                     <div className='workflow-drawer__conditions'>
                         <ConditionsPanel conditions={wf.status.conditions} />
                     </div>
@@ -76,12 +77,13 @@ export function WorkflowDrawer(props: WorkflowDrawerProps) {
                                 {
                                     left: (
                                         <div className='workflow-drawer__title'>
-                                            RESOURCES DURATION&nbsp;
+                                            {tr('RESOURCES DURATION')}
                                             <a
                                                 href='https://argo-workflows.readthedocs.io/en/latest/resource-duration/'
                                                 onClick={e => e.stopPropagation()}
                                                 target='_blank'
-                                                rel='noreferrer'>
+                                                rel='noreferrer'
+                                            >
                                                 <i className='fas fa-info-circle' />
                                             </a>
                                         </div>
@@ -90,11 +92,11 @@ export function WorkflowDrawer(props: WorkflowDrawerProps) {
                                         <div>
                                             <div>
                                                 <span className='workflow-drawer__resourcesDuration--value'>{formatDuration(wf.status.resourcesDuration.cpu, 1)}</span>
-                                                <span>(*1 CPU)</span>
+                                                <span>{tr('(*1 CPU)')}</span>
                                             </div>
                                             <div>
                                                 <span className='workflow-drawer__resourcesDuration--value'>{formatDuration(wf.status.resourcesDuration.memory, 1)}</span>
-                                                <span>(*100Mi Memory)</span>
+                                                <span>{tr('(*100Mi Memory)')}</span>
                                             </div>
                                         </div>
                                     )
@@ -105,13 +107,13 @@ export function WorkflowDrawer(props: WorkflowDrawerProps) {
                 </div>
             )}
             <div className='workflow-drawer__section'>
-                <div className='workflow-drawer__title'>FROM</div>
+                <div className='workflow-drawer__title'>{tr('FROM')}</div>
                 <div className='workflow-drawer__workflowFrom'>
                     <WorkflowFrom namespace={wf.metadata.namespace || 'default'} labels={wf.metadata.labels || {}} />
                 </div>
             </div>
             <div className='workflow-drawer__section workflow-drawer__labels'>
-                <div className='workflow-drawer__title'>LABELS</div>
+                <div className='workflow-drawer__title'>{tr('LABELS')}</div>
                 <div className='workflow-drawer__labels--list'>
                     <WorkflowLabels
                         workflow={wf}
@@ -122,7 +124,7 @@ export function WorkflowDrawer(props: WorkflowDrawerProps) {
                 </div>
             </div>
             <div className='workflow-drawer__section workflow-drawer__labels'>
-                <div className='workflow-drawer__title'>Creator</div>
+                <div className='workflow-drawer__title'>{tr('Creator')}</div>
                 <div className='workflow-drawer__labels--list'>
                     <WorkflowCreatorInfo
                         workflow={wf}

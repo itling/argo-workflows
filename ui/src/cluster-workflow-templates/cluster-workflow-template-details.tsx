@@ -5,6 +5,7 @@ import * as React from 'react';
 import {useContext, useEffect, useState} from 'react';
 import {RouteComponentProps} from 'react-router';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {Loading} from '../shared/components/loading';
@@ -83,22 +84,22 @@ export function ClusterWorkflowTemplateDetails({history, location, match}: Route
 
     return (
         <Page
-            title='Cluster Workflow Template Details'
+            title={tr('Cluster Workflow Template Details')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Cluster Workflow Templates', path: uiUrl('cluster-workflow-templates')},
+                    {title: tr('Cluster Workflow Templates'), path: uiUrl('cluster-workflow-templates')},
                     {title: name, path: uiUrl('cluster-workflow-templates/' + name)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Submit',
+                            title: tr('Submit'),
                             iconClassName: 'fa fa-plus',
                             disabled: edited,
                             action: () => setSidePanel(true)
                         },
                         {
-                            title: 'Update',
+                            title: tr('Update'),
                             iconClassName: 'fa fa-save',
                             disabled: !edited,
                             action: () => {
@@ -107,7 +108,7 @@ export function ClusterWorkflowTemplateDetails({history, location, match}: Route
                                     .then(resetTemplate)
                                     .then(() =>
                                         notifications.show({
-                                            content: 'Updated',
+                                            content: tr('Updated'),
                                             type: NotificationType.Success
                                         })
                                     )
@@ -116,10 +117,10 @@ export function ClusterWorkflowTemplateDetails({history, location, match}: Route
                             }
                         },
                         {
-                            title: 'Delete',
+                            title: tr('Delete'),
                             iconClassName: 'fa fa-trash',
                             action: () => {
-                                popup.confirm('confirm', 'Are you sure you want to delete this cluster workflow template?').then(yes => {
+                                popup.confirm('confirm', tr('Are you sure you want to delete this cluster workflow template?')).then(yes => {
                                     if (yes) {
                                         services.clusterWorkflowTemplate
                                             .delete(name)
@@ -132,7 +133,8 @@ export function ClusterWorkflowTemplateDetails({history, location, match}: Route
                         }
                     ]
                 }
-            }}>
+            }}
+        >
             <>
                 <ErrorNotice error={error} />
                 {!template ? (
@@ -167,8 +169,8 @@ export function ClusterWorkflowTemplateDetails({history, location, match}: Route
             <>
                 <ErrorNotice error={error} />
                 {!workflows ? (
-                    <ZeroState title='No completed cluster workflow templates'>
-                        <p> You can create new cluster workflow templates here or using the CLI. </p>
+                    <ZeroState title={tr('No completed cluster workflow templates')}>
+                        <p> {tr('You can create new cluster workflow templates here or using the CLI.')} </p>
                     </ZeroState>
                 ) : (
                     <WorkflowDetailsList workflows={workflows} columns={columns} />

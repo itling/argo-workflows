@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../i18n';
 import {InputFilter} from '../shared/components/input-filter';
 import {NamespaceFilter} from '../shared/components/namespace-filter';
 import {TagsInput} from '../shared/components/tags-input/tags-input';
@@ -40,7 +41,7 @@ export function WorkflowTemplateFilters({templates, namespace, namePattern, labe
         <div className='wf-filters-container'>
             <div className='row'>
                 <div className='columns small-2 xlarge-12'>
-                    <p className='wf-filters-container__title'>Namespace</p>
+                    <p className='wf-filters-container__title'>{tr('Namespace')}</p>
                     <NamespaceFilter
                         value={namespace}
                         onChange={ns => {
@@ -50,7 +51,7 @@ export function WorkflowTemplateFilters({templates, namespace, namePattern, labe
                     />
                 </div>
                 <div className='columns small-2 xlarge-12'>
-                    <p className='wf-filters-container__title'>Labels</p>
+                    <p className='wf-filters-container__title'>{tr('Labels')}</p>
                     <TagsInput
                         placeholder=''
                         autocomplete={labelSuggestion}
@@ -61,7 +62,7 @@ export function WorkflowTemplateFilters({templates, namespace, namePattern, labe
                     />
                 </div>
                 <div className='columns small-2 xlarge-12'>
-                    <p className='wf-filters-container__title'>Name Contains</p>
+                    <p className='wf-filters-container__title'>{tr('Name Contains')}</p>
                     <InputFilter
                         value={namePattern}
                         name='wfnamePattern'

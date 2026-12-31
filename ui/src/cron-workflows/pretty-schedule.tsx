@@ -1,6 +1,7 @@
-import x from 'cronstrue';
+import x from 'cronstrue/i18n';
 import * as React from 'react';
 
+import {chinese, tr} from '../i18n';
 import {WarningIcon} from '../shared/components/fa-icons';
 
 /*
@@ -15,12 +16,12 @@ import {WarningIcon} from '../shared/components/fa-icons';
 export function PrettySchedule({schedule}: {schedule: string}) {
     try {
         if (schedule.split(' ').length >= 6) {
-            throw new Error('cron schedules must consist of 5 values only');
+            throw new Error(tr('cron schedules must consist of 5 values only'));
         } else if (schedule.startsWith('@every')) {
             return null;
         }
 
-        const pretty = x.toString(schedule);
+        const pretty = x.toString(schedule, {locale: chinese ? 'zh_CN' : 'en'});
         return <span title={pretty}>{pretty}</span>;
     } catch (e) {
         return (

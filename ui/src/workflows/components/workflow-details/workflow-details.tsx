@@ -5,6 +5,7 @@ import * as React from 'react';
 import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router';
 
+import {tr} from '../../../i18n';
 import {artifactRepoHasLocation, findArtifact} from '../../../shared/artifacts';
 import {uiUrl} from '../../../shared/base';
 import {CostOptimisationNudge} from '../../../shared/components/cost-optimisation-nudge';
@@ -66,7 +67,7 @@ function DeleteCheck(props: {isWfInDB: boolean; isWfInCluster: boolean}) {
     if (props.isWfInDB && props.isWfInCluster) {
         return (
             <>
-                <p>Are you sure you want to delete this workflow?</p>
+                <p>{tr('Are you sure you want to delete this workflow?')}</p>
                 <div className='workflows-list__status'>
                     <input
                         type='checkbox'
@@ -78,14 +79,14 @@ function DeleteCheck(props: {isWfInDB: boolean; isWfInCluster: boolean}) {
                         }}
                         id='delete-check'
                     />
-                    <label htmlFor='delete-check'>Delete in database</label>
+                    <label htmlFor='delete-check'>{tr('Delete in database')}</label>
                 </div>
             </>
         );
     } else {
         return (
             <>
-                <p>Are you sure you want to delete this workflow?</p>
+                <p>{tr('Are you sure you want to delete this workflow?')}</p>
             </>
         );
     }
@@ -197,12 +198,12 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
             .map(actionName => {
                 const workflowOperation = workflowOperationsMap[actionName];
                 return {
-                    title: workflowOperation.title.charAt(0).toUpperCase() + workflowOperation.title.slice(1),
+                    title: tr(workflowOperation.title),
                     iconClassName: workflowOperation.iconClassName,
                     action: () => {
                         if (workflowOperation.title === 'DELETE') {
                             popup
-                                .confirm('Confirm', () => <DeleteCheck isWfInDB={isArchivedWorkflow(workflow)} isWfInCluster={isWorkflowInCluster(workflow)} />)
+                                .confirm(tr('Confirm'), () => <DeleteCheck isWfInDB={isArchivedWorkflow(workflow)} isWfInCluster={isWorkflowInCluster(workflow)} />)
                                 .then(async yes => {
                                     if (!yes) return;
 
@@ -225,7 +226,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                         } else if (workflowOperation.title === 'RETRY') {
                             setSidePanel('retry');
                         } else {
-                            popup.confirm('Confirm', `Are you sure you want to ${workflowOperation.title.toLowerCase()} this workflow?`).then(yes => {
+                            popup.confirm(tr('Confirm'), tr('Are you sure you want to {} this workflow?', tr(workflowOperation.title).toLowerCase())).then(yes => {
                                 if (!yes) return;
 
                                 workflowOperation.action(workflow).catch(setError);
@@ -238,13 +239,13 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
         items.push({
             action: () => setSidePanel('logs'),
             iconClassName: 'fa fa-bars',
-            title: 'Logs'
+            title: tr('Logs')
         });
 
         items.push({
             action: () => setSidePanel('share'),
             iconClassName: 'fa fa-share-alt',
-            title: 'Share'
+            title: tr('Share')
         });
 
         if (links) {
@@ -252,7 +253,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                 .filter(link => link.scope === 'workflow')
                 .forEach(link => {
                     items.push({
-                        title: link.name,
+                        title: tr(link.name),
                         iconClassName: 'fa fa-external-link-alt',
                         action: () => openLink(link)
                     });
@@ -271,7 +272,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
             const v = labels[k];
             if (v) {
                 items.push({
-                    title: 'Previous Runs',
+                    title: tr('Previous Runs'),
                     iconClassName: 'fa fa-search',
                     action: () => navigation.goto(uiUrl(`workflows/${workflow.metadata.namespace}?label=${k}=${v}`))
                 });
@@ -286,7 +287,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
             const icon: string = clusterScope ? 'fa fa-window-restore' : 'fa fa-window-maximize';
 
             const templateLink: Link = {
-                name: 'Open Workflow Template',
+                name: tr('Open Workflow Template'),
                 scope: 'workflow',
                 url
             };
@@ -303,7 +304,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
 
     function renderSecurityNudge() {
         if (!execSpec(workflow).securityContext) {
-            return <SecurityNudge>This workflow does not have security context set. It maybe possible to set this to run it more securely.</SecurityNudge>;
+            return <SecurityNudge>{tr('This workflow does not have security context set. It maybe possible to set this to run it more securely.')}</SecurityNudge>;
         }
     }
 
@@ -323,7 +324,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
         }
         return (
             <CostOptimisationNudge name='workflow'>
-                You do not have {recommendations.join('/')} enabled for this workflow. Enabling these will reduce your costs.
+                {tr('You do not have')} {recommendations.join('/')} {tr('enabled for this workflow. Enabling these will reduce your costs.')}
             </CostOptimisationNudge>
         );
     }
@@ -342,11 +343,11 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                                 {renderCostOptimisations()}
                                 {workflow.spec.arguments && workflow.spec.arguments.parameters && (
                                     <React.Fragment>
-                                        <h6>Parameters</h6>
+                                        <h6>{tr('Parameters')}</h6>
                                         <WorkflowParametersPanel parameters={workflow.spec.arguments.parameters} />
                                     </React.Fragment>
                                 )}
-                                <h5>Artifacts</h5>
+                                <h5>{tr('Artifacts')}</h5>
                                 <WorkflowArtifacts workflow={workflow} archived={isArchivedWorkflow(workflow)} />
                                 <WorkflowResourcePanel workflow={workflow} />
                             </div>
@@ -372,12 +373,12 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                     if (e.object.metadata.labels?.[archivalStatus]) {
                         e.object.metadata.labels[archivalStatus] = 'Persisted';
                     } else {
-                        setError(new Error('Workflow gone'));
+                        setError(new Error(tr('Workflow gone')));
                     }
                     setWorkflow(e.object);
                 } else {
                     if (hasArtifactGCError(e.object.status.conditions)) {
-                        setError(new Error('Artifact garbage collection failed'));
+                        setError(new Error(tr('Artifact garbage collection failed')));
                     }
                     setWorkflow(e.object);
                 }
@@ -412,7 +413,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                     setError(null);
                     return;
                 } catch (archiveErr) {
-                    if (archiveErr.status === 500 && archiveErr.response.body.message === 'getting archived workflows not supported') {
+                    if (archiveErr.status === 500 && archiveErr.response.body.message === tr('getting archived workflows not supported')) {
                         setError(err);
                         return;
                     }
@@ -474,7 +475,7 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
     }
 
     function renderResumePopup() {
-        return popup.confirm('Confirm', renderSuspendNodeOptions).then(yes => {
+        return popup.confirm(tr('Confirm'), renderSuspendNodeOptions).then(yes => {
             if (!yes) return;
 
             updateOutputParametersForNodeIfRequired().then(resumeNode).catch(setError);
@@ -487,10 +488,10 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
 
     return (
         <Page
-            title={'Workflow Details'}
+            title={tr('Workflow Details')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Workflows', path: uiUrl('workflows')},
+                    {title: tr('Workflows'), path: uiUrl('workflows')},
                     {title: namespace, path: uiUrl('workflows/' + namespace)},
                     {title: name, path: uiUrl('workflows/' + namespace + '/' + name)}
                 ],
@@ -499,22 +500,23 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                 },
                 tools: (
                     <div className='workflow-details__topbar-buttons'>
-                        <a className={classNames({active: tab === 'summary'})} onClick={() => setTab('summary')} title='Summary'>
+                        <a className={classNames({active: tab === 'summary'})} onClick={() => setTab('summary')} title={tr('Summary')}>
                             <i className='fa fa-columns' />
                             {workflow && workflow.status.conditions && hasWarningConditionBadge(workflow.status.conditions) && <span className='badge' />}
                         </a>
-                        <a className={classNames({active: tab === 'events'})} onClick={() => setTab('events')} title='Events'>
+                        <a className={classNames({active: tab === 'events'})} onClick={() => setTab('events')} title={tr('Events')}>
                             <i className='fa argo-icon-notification' />
                         </a>
-                        <a className={classNames({active: tab === 'timeline'})} onClick={() => setTab('timeline')} title='Timeline'>
+                        <a className={classNames({active: tab === 'timeline'})} onClick={() => setTab('timeline')} title={tr('Timeline')}>
                             <i className='fa argo-icon-timeline' />
                         </a>
-                        <a className={classNames({active: tab === 'workflow'})} onClick={() => setTab('workflow')} title='Workflow'>
+                        <a className={classNames({active: tab === 'workflow'})} onClick={() => setTab('workflow')} title={tr('Workflow')}>
                             <i className='fa argo-icon-workflow' />
                         </a>
                     </div>
                 )
-            }}>
+            }}
+        >
             <div className={classNames('workflow-details', {'workflow-details--step-node-expanded': isSidePanelExpanded})}>
                 <ErrorNotice error={error} />
                 {(tab === 'summary' && renderSummaryTab()) ||
@@ -535,7 +537,8 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                                     minWidth: !isSidePanelExpanded || isSidePanelAnimating ? 0 : `${INITIAL_SIDE_PANEL_WIDTH}px`,
                                     transition: isSidePanelAnimating ? `width ${ANIMATION_MS}ms` : 'unset',
                                     width: isSidePanelExpanded ? `${sidePanelWidth}px` : 0
-                                }}>
+                                }}
+                            >
                                 <button
                                     className='workflow-details__step-info-close'
                                     onClick={() => {
@@ -544,7 +547,8 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
                                         } else {
                                             setNodeId(null);
                                         }
-                                    }}>
+                                    }}
+                                >
                                     <i className='argo-icon-close' />
                                 </button>
 

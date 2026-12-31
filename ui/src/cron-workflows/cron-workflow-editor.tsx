@@ -1,6 +1,7 @@
 import {Tabs} from 'argo-ui/src/components/tabs/tabs';
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {GraphViewer} from '../shared/components/editors/graph-viewer';
 import {LabelsAndAnnotationsEditor} from '../shared/components/editors/labels-and-annotations-editor';
 import {MetadataEditor} from '../shared/components/editors/metadata-editor';
@@ -41,14 +42,14 @@ export function CronWorkflowEditor({
                     ? [
                           {
                               key: 'status',
-                              title: 'Status',
+                              title: tr('Status'),
                               content: <CronWorkflowStatusViewer spec={cronWorkflow.spec} status={cronWorkflow.status} />
                           }
                       ]
                     : []),
                 {
                     key: 'manifest',
-                    title: 'Manifest',
+                    title: tr('Manifest'),
                     content: (
                         <ObjectEditor
                             type='io.argoproj.workflow.v1alpha1.CronWorkflow'
@@ -62,17 +63,17 @@ export function CronWorkflowEditor({
                 },
                 {
                     key: 'cron',
-                    title: 'Cron',
+                    title: tr('Cron'),
                     content: <CronWorkflowSpecEditor spec={cronWorkflow.spec} onChange={spec => onChange({...cronWorkflow, spec})} />
                 },
                 {
                     key: 'metadata',
-                    title: 'MetaData',
+                    title: tr('MetaData'),
                     content: <MetadataEditor value={cronWorkflow.metadata} onChange={metadata => onChange({...cronWorkflow, metadata})} />
                 },
                 {
                     key: 'workflow',
-                    title: 'Workflow',
+                    title: tr('Workflow'),
                     content: (
                         <WorkflowParametersEditor
                             value={cronWorkflow.spec.workflowSpec}
@@ -83,7 +84,7 @@ export function CronWorkflowEditor({
                 },
                 {
                     key: 'workflow-metadata',
-                    title: 'Workflow MetaData',
+                    title: tr('Workflow MetaData'),
                     content: (
                         <LabelsAndAnnotationsEditor
                             value={cronWorkflow.spec.workflowMetadata}
@@ -98,7 +99,7 @@ export function CronWorkflowEditor({
                 },
                 {
                     key: 'graph',
-                    title: 'Graph',
+                    title: tr('Graph'),
                     content: <GraphViewer workflowDefinition={cronWorkflow} />
                 }
             ]}

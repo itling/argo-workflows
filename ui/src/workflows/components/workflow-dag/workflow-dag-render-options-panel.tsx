@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../../i18n';
 import {WorkflowDagRenderOptions} from './workflow-dag';
 
 export function WorkflowDagRenderOptionsPanel(props: WorkflowDagRenderOptions & {onChange: (changed: WorkflowDagRenderOptions) => void}) {
@@ -17,7 +18,8 @@ export function WorkflowDagRenderOptionsPanel(props: WorkflowDagRenderOptions & 
                     })
                 }
                 className={workflowDagRenderOptions().showArtifacts ? 'active' : ''}
-                title='Toggle artifacts'>
+                title={tr('Toggle artifacts')}
+            >
                 <i className='fa fa-file-alt' />
             </a>
             <a
@@ -27,7 +29,8 @@ export function WorkflowDagRenderOptionsPanel(props: WorkflowDagRenderOptions & 
                         expandNodes: new Set()
                     })
                 }
-                title='Collapse all nodes'>
+                title={tr('Collapse all nodes')}
+            >
                 <i className='fa fa-compress fa-fw' data-fa-transform='rotate-45' />
             </a>
             <a
@@ -37,7 +40,8 @@ export function WorkflowDagRenderOptionsPanel(props: WorkflowDagRenderOptions & 
                         expandNodes: new Set(['*'])
                     })
                 }
-                title='Expand all nodes'>
+                title={tr('Expand all nodes')}
+            >
                 <i className='fa fa-expand fa-fw' data-fa-transform='rotate-45' />
             </a>
             <a
@@ -48,7 +52,8 @@ export function WorkflowDagRenderOptionsPanel(props: WorkflowDagRenderOptions & 
                     })
                 }
                 className={workflowDagRenderOptions().showInvokingTemplateName ? 'active' : ''}
-                title='Show invoking template name'>
+                title={tr('Show invoking template name')}
+            >
                 <i className='fa fa-tag fa-fw' data-fa-transform='rotate-45' />
             </a>
             <a
@@ -59,7 +64,8 @@ export function WorkflowDagRenderOptionsPanel(props: WorkflowDagRenderOptions & 
                     })
                 }
                 className={workflowDagRenderOptions().showTemplateRefsGrouping ? 'active' : ''}
-                title='Group by templateRefs'>
+                title={tr('Group by templateRefs')}
+            >
                 <i className='fa fa-sitemap fa-fw' />
             </a>
         </>

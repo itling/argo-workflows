@@ -1,3 +1,4 @@
+import {tr} from '../../../i18n';
 import {DfsSorter} from './dfs-sorter';
 import {Graph, Node} from './types';
 
@@ -21,7 +22,7 @@ export class CoffmanGrahamSorter {
             this.graph.incomingEdges(n).forEach(dependant => {
                 const l = levels.get(dependant);
                 if (l === null) {
-                    throw new Error('dependency order');
+                    throw new Error(tr('dependency order'));
                 }
                 if (l > dependantLevel) {
                     dependantLevel = l;

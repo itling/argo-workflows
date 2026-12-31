@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {Timestamp, TimestampSwitch} from '../../shared/components/timestamp';
 import * as models from '../../shared/models';
 import {services} from '../../shared/services';
@@ -33,7 +34,7 @@ export function WorkflowArtifacts(props: Props) {
         return (
             <div className='white-box'>
                 <div className='row'>
-                    <div className='columns small-12 text-center'>No data to display</div>
+                    <div className='columns small-12 text-center'>{tr('No data to display')}</div>
                 </div>
             </div>
         );
@@ -42,11 +43,11 @@ export function WorkflowArtifacts(props: Props) {
         <div className='white-box'>
             <div className='white-box__details'>
                 <div className='row header'>
-                    <div className='columns artifact-name'>Name</div>
-                    <div className='columns step-name'>Step Name</div>
-                    <div className='columns path'>Path</div>
+                    <div className='columns artifact-name'>{tr('Name')}</div>
+                    <div className='columns step-name'>{tr('Step Name')}</div>
+                    <div className='columns path'>{tr('Path')}</div>
                     <div className='columns created-at'>
-                        Created at <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
+                        {tr('Created at')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
                     </div>
                 </div>
 

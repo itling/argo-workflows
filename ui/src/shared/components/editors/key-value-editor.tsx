@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {ANNOTATION_DESCRIPTION, ANNOTATION_TITLE} from '../../annotations';
 import {SuspenseReactMarkdownGfm} from '../suspense-react-markdown-gfm';
 import {TextInput} from '../text-input';
@@ -59,12 +60,13 @@ export function KeyValueEditor({onChange, keyValues = {}, hide, source}: KeyValu
                     if (e.key === 'Enter') {
                         addItem();
                     }
-                }}>
+                }}
+            >
                 <div className='columns small-4'>
-                    <TextInput value={name} onChange={setName} placeholder='Name...' />
+                    <TextInput value={name} onChange={setName} placeholder={tr('Name...')} />
                 </div>
                 <div className='columns small-6'>
-                    <TextInput value={value} onChange={setValue} placeholder='Value...' />
+                    <TextInput value={value} onChange={setValue} placeholder={tr('Value...')} />
                 </div>
                 <div className='columns small-2'>
                     <button onClick={() => addItem()}>

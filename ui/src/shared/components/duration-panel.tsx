@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {formatDuration} from '../duration';
 import {NODE_PHASE, NodePhase} from '../models';
 import {ProgressLine} from './progress-line';
@@ -9,7 +10,7 @@ export function DurationPanel(props: {phase: NodePhase; duration: number; estima
     if (props.phase === NODE_PHASE.RUNNING && props.estimatedDuration) {
         return (
             <>
-                <span title={'Estimate duration: ' + formatDuration(props.estimatedDuration)}>
+                <span title={tr('Estimate duration:') + ' ' + formatDuration(props.estimatedDuration)}>
                     <ProgressLine progress={props.duration / props.estimatedDuration} width={32} height={8} />
                 </span>{' '}
                 {formatDuration(props.duration)}

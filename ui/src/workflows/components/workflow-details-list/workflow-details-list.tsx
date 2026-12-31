@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../../i18n';
 import {TimestampSwitch} from '../../../shared/components/timestamp';
 import * as models from '../../../shared/models';
 import useTimestamp, {TIMESTAMP_KEYS} from '../../../shared/use-timestamp';
@@ -20,19 +21,19 @@ export function WorkflowDetailsList(props: WorkflowDetailsList) {
             <div className='row argo-table-list__head'>
                 <div className='columns small-1 workflows-list__status' />
                 <div className='row small-11'>
-                    <div className='columns small-2'>NAME</div>
-                    <div className='columns small-1'>NAMESPACE</div>
+                    <div className='columns small-2'>{tr('NAME')}</div>
+                    <div className='columns small-1'>{tr('NAMESPACE')}</div>
                     <div className='columns small-1'>
-                        STARTED <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormatStart} setStoredDisplayISOFormat={setStoredDisplayISOFormatStart} />
+                        {tr('STARTED')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormatStart} setStoredDisplayISOFormat={setStoredDisplayISOFormatStart} />
                     </div>
                     <div className='columns small-1'>
-                        FINISHED <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormatFinished} setStoredDisplayISOFormat={setStoredDisplayISOFormatFinished} />
+                        {tr('FINISHED')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormatFinished} setStoredDisplayISOFormat={setStoredDisplayISOFormatFinished} />
                     </div>
-                    <div className='columns small-1'>DURATION</div>
-                    <div className='columns small-1'>PROGRESS</div>
-                    <div className='columns small-2'>MESSAGE</div>
-                    <div className='columns small-1'>DETAILS</div>
-                    <div className='columns small-1'>ARCHIVED</div>
+                    <div className='columns small-1'>{tr('DURATION')}</div>
+                    <div className='columns small-1'>{tr('PROGRESS')}</div>
+                    <div className='columns small-2'>{tr('MESSAGE')}</div>
+                    <div className='columns small-1'>{tr('DETAILS')}</div>
+                    <div className='columns small-1'>{tr('ARCHIVED')}</div>
                     {(props.columns || []).map(col => {
                         return (
                             <div className='columns small-1' key={col.key}>

@@ -1,3 +1,4 @@
+import {tr} from '../i18n';
 import {Graph, Node} from '../shared/components/graph/types';
 import {Condition, Workflow} from '../shared/models';
 import {EventSource, EventSourceType} from '../shared/models/event-source';
@@ -100,7 +101,7 @@ export function buildGraph(eventSources: EventSource[], sensors: Sensor[], workf
                 // use "3" to make sure we only add it once
                 const workflowGroupId = ID.join('Collapsed', workflow.metadata.namespace, triggerId);
                 graph.nodes.set(workflowGroupId, {
-                    label: items.length - numNodesToHide + ' hidden workflow(s)',
+                    label: items.length - numNodesToHide + ' ' + tr('hidden workflow(s)'),
                     genre: 'collapsed',
                     icon: icons.collapsed
                 });

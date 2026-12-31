@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {createRef, useState} from 'react';
 
+import {tr} from '../i18n';
 import {Notice} from '../shared/components/notice';
 
 export function CliHelp() {
@@ -32,16 +33,16 @@ argo list`;
     return (
         <>
             <Notice>
-                <h4>Using Your Login With The CLI</h4>
+                <h4>{tr('Using Your Login With The CLI')}</h4>
                 <p>
-                    Download the{' '}
+                    {tr('Download the')}{' '}
                     <a href='https://github.com/argoproj/argo-workflows/releases/latest' target='_blank' rel='noreferrer'>
-                        latest CLI
+                        {tr('latest CLI')}
                     </a>{' '}
-                    before you start.
+                    {tr('before you start.')}
                 </p>
                 <div style={{fontFamily: 'monospace', whiteSpace: 'pre', margin: 20}}>{argoToken ? text.replace(argoToken, '[REDACTED]') : text}</div>
-                <p>For help with options such as ARGO_INSECURE_SKIP_VERIFY, ARGO_NAMESPACE and ARGO_INSTANCEID, run: `argo --help`.</p>
+                <p>{tr('For help with options such as ARGO_INSECURE_SKIP_VERIFY, ARGO_NAMESPACE and ARGO_INSTANCEID, run: `argo --help`.')}</p>
                 <div>
                     <button
                         className='argo-button argo-button--base-o'
@@ -52,14 +53,15 @@ argo list`;
                             x.setSelectionRange(0, 99999);
                             document.execCommand('copy');
                             setCopied(true);
-                        }}>
+                        }}
+                    >
                         {copied ? (
                             <>
-                                <i className='fa fa-check' /> Copied to clipboard
+                                <i className='fa fa-check' /> {tr('Copied to clipboard')}
                             </>
                         ) : (
                             <>
-                                <i className='fa fa-copy' /> Copy to clipboard
+                                <i className='fa fa-copy' /> {tr('Copy to clipboard')}
                             </>
                         )}
                     </button>

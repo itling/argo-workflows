@@ -1,6 +1,7 @@
 import {Checkbox} from 'argo-ui/src/components/checkbox';
 import React, {useContext, useState} from 'react';
 
+import {tr} from '../../i18n';
 import {uiUrl} from '../../shared/base';
 import {ErrorNotice} from '../../shared/components/error-notice';
 import {getValueFromParameter, ParametersInput} from '../../shared/components/parameters-input';
@@ -44,14 +45,14 @@ export function ResubmitWorkflowPanel(props: Props) {
 
     return (
         <>
-            <h4>Resubmit Workflow</h4>
+            <h4>{tr('Resubmit Workflow')}</h4>
             <h5>
                 {props.workflow.metadata.namespace}/{props.workflow.metadata.name}
             </h5>
             {error && <ErrorNotice error={error} />}
             <div className='white-box'>
                 <div key='override-parameters' style={{marginBottom: 25}}>
-                    <label>Override Parameters</label>
+                    <label>{tr('Override Parameters')}</label>
                     <div className='columns small-9'>
                         <Checkbox checked={overrideParameters} onChange={setOverrideParameters} />
                     </div>
@@ -59,19 +60,19 @@ export function ResubmitWorkflowPanel(props: Props) {
 
                 {overrideParameters && (
                     <div key='parameters' style={{marginBottom: 25}}>
-                        <label>Parameters</label>
+                        <label>{tr('Parameters')}</label>
                         {workflowParameters.length > 0 && <ParametersInput parameters={workflowParameters} onChange={setWorkflowParameters} />}
                         {workflowParameters.length === 0 && (
                             <>
                                 <br />
-                                <label>No parameters</label>
+                                <label>{tr('No parameters')}</label>
                             </>
                         )}
                     </div>
                 )}
 
                 <div key='memoized' style={{marginBottom: 25}}>
-                    <label>Memoized</label>
+                    <label>{tr('Memoized')}</label>
                     <div className='columns small-9'>
                         <Checkbox checked={memoized} onChange={setMemoized} />
                     </div>
@@ -80,13 +81,13 @@ export function ResubmitWorkflowPanel(props: Props) {
                 {overrideParameters && memoized && (
                     <div key='warning-override-with-memoized'>
                         <i className='fa fa-exclamation-triangle' style={{color: '#f4c030'}} />
-                        Overriding parameters on memoized submitted workflows may have unexpected results.
+                        {tr('Overriding parameters on memoized submitted workflows may have unexpected results.')}
                     </div>
                 )}
 
                 <div key='resubmit'>
                     <button onClick={submit} className='argo-button argo-button--base' disabled={isSubmitting}>
-                        <i className='fa fa-plus' /> {isSubmitting ? 'Loading...' : 'Resubmit'}
+                        <i className='fa fa-plus' /> {isSubmitting ? tr('Loading...') : tr('Resubmit')}
                     </button>
                 </div>
             </div>

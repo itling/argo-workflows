@@ -1,6 +1,7 @@
 import {Tabs} from 'argo-ui/src/components/tabs/tabs';
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {GraphViewer} from '../../shared/components/editors/graph-viewer';
 import {MetadataEditor} from '../../shared/components/editors/metadata-editor';
 import {WorkflowParametersEditor} from '../../shared/components/editors/workflow-parameters-editor';
@@ -36,7 +37,7 @@ export function WorkflowEditor({
             tabs={[
                 {
                     key: 'manifest',
-                    title: 'Manifest',
+                    title: tr('Manifest'),
                     content: (
                         <ObjectEditor
                             type='io.argoproj.workflow.v1alpha1.Workflow'
@@ -50,17 +51,17 @@ export function WorkflowEditor({
                 },
                 {
                     key: 'parameters',
-                    title: 'Parameters',
+                    title: tr('Parameters'),
                     content: <WorkflowParametersEditor value={workflow.spec} onChange={spec => onChange({...workflow, spec})} onError={onError} />
                 },
                 {
                     key: 'metadata',
-                    title: 'MetaData',
+                    title: tr('MetaData'),
                     content: <MetadataEditor value={workflow.metadata} onChange={metadata => onChange({...workflow, metadata})} />
                 },
                 {
                     key: 'graph',
-                    title: 'Graph',
+                    title: tr('Graph'),
                     content: <GraphViewer workflowDefinition={workflow} />
                 }
             ]}

@@ -2,6 +2,7 @@ import {Checkbox} from 'argo-ui/src/components/checkbox';
 import classNames from 'classnames';
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {DropDown} from './dropdown/dropdown';
 
 interface FilterDropDownProps {
@@ -19,11 +20,12 @@ export function FilterDropDown(props: FilterDropDownProps) {
         <DropDown
             isMenu={true}
             anchor={() => (
-                <div className={classNames('top-bar__filter')} title='Filter'>
+                <div className={classNames('top-bar__filter')} title={tr('Filter')}>
                     <i className='argo-icon-filter' aria-hidden='true' />
                     <i className='fa fa-angle-down' aria-hidden='true' />
                 </div>
-            )}>
+            )}
+        >
             <ul>
                 {props.sections
                     .filter(item => item.values)
@@ -38,7 +40,7 @@ export function FilterDropDown(props: FilterDropDownProps) {
                                     <li key={label} className={classNames('top-bar__filter-item')}>
                                         <React.Fragment>
                                             <Checkbox id={`filter__${i}_${label}`} checked={checked} onChange={v => item.onChange(label, v)} />
-                                            <label htmlFor={`filter__${i}_${label}`}>{label}</label>
+                                            <label htmlFor={`filter__${i}_${label}`}>{i < 3 ? tr(label) : label}</label>
                                         </React.Fragment>
                                     </li>
                                 ))}

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../i18n';
 import {Button} from '../shared/components/button';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {UploadButton} from '../shared/components/upload-button';
@@ -27,15 +28,16 @@ export function EventSourceCreator({onCreate, namespace}: {namespace: string; on
                         } catch (err) {
                             setError(err);
                         }
-                    }}>
-                    Create
+                    }}
+                >
+                    {tr('Create')}
                 </Button>
             </div>
             <ErrorNotice error={error} />
             <EventSourceEditor eventSource={eventSource} serialization={serialization} lang={lang} onChange={setEventSource} onLangChange={setLang} onError={setError} />
             <p>
                 <a href='https://github.com/argoproj/argo-events/tree/stable/examples/event-sources' target='_blank' rel='noreferrer'>
-                    Example event sources <i className='fa fa-external-link-alt' />
+                    {tr('Example event sources')} <i className='fa fa-external-link-alt' />
                 </a>
             </p>
         </>

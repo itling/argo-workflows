@@ -1,6 +1,7 @@
 import {Tabs} from 'argo-ui/src/components/tabs/tabs';
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {MetadataEditor} from '../shared/components/editors/metadata-editor';
 import {ObjectEditor} from '../shared/components/object-editor';
 import type {Lang} from '../shared/components/object-parser';
@@ -33,14 +34,14 @@ export function SensorEditor({
             tabs={[
                 {
                     key: 'manifest',
-                    title: 'Manifest',
+                    title: tr('Manifest'),
                     content: (
                         <ObjectEditor type='io.argoproj.events.v1alpha1.Sensor' value={sensor} text={serialization} lang={lang} onChange={onChange} onLangChange={onLangChange} />
                     )
                 },
                 {
                     key: 'metadata',
-                    title: 'MetaData',
+                    title: tr('MetaData'),
                     content: <MetadataEditor value={sensor.metadata} onChange={metadata => onChange({...sensor, metadata})} />
                 }
             ]}

@@ -4,6 +4,7 @@ import * as React from 'react';
 import {useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router-dom';
 
+import {tr} from '../../../i18n';
 import {uiUrl} from '../../../shared/base';
 import {CostOptimisationNudge} from '../../../shared/components/cost-optimisation-nudge';
 import {ErrorNotice} from '../../../shared/components/error-notice';
@@ -216,27 +217,28 @@ export function WorkflowsList({match, location, history}: RouteComponentProps<an
 
     return (
         <Page
-            title='Workflows'
+            title={tr('Workflows')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Workflows', path: uiUrl('workflows')},
+                    {title: tr('Workflows'), path: uiUrl('workflows')},
                     {title: namespace, path: uiUrl('workflows/' + namespace)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Submit New Workflow',
+                            title: tr('Submit New Workflow'),
                             iconClassName: 'fa fa-plus',
                             action: () => setSidePanel('submit-new-workflow')
                         },
                         ...links.map(link => ({
-                            title: link.name,
+                            title: tr(link.name),
                             iconClassName: 'fa fa-external-link',
                             action: () => openLinkWithKey(link.url, link.target)
                         }))
                     ]
                 }
-            }}>
+            }}
+        >
             <WorkflowsToolbar
                 selectedWorkflows={selectedWorkflows}
                 clearSelection={clearSelectedWorkflows}
@@ -278,8 +280,8 @@ export function WorkflowsList({match, location, history}: RouteComponentProps<an
                     {!workflows ? (
                         <Loading />
                     ) : workflows.length === 0 ? (
-                        <ZeroState title='No workflows'>
-                            <p>To create a new workflow, use the button above.</p>
+                        <ZeroState title={tr('No workflows')}>
+                            <p>{tr('To create a new workflow, use the button above.')}</p>
                             <p>
                                 <ExampleManifests />.
                             </p>
@@ -288,7 +290,8 @@ export function WorkflowsList({match, location, history}: RouteComponentProps<an
                         <>
                             {(counts.complete > 100 || counts.incomplete > 100) && (
                                 <CostOptimisationNudge name='workflow-list'>
-                                    You have at least {counts.incomplete} incomplete and {counts.complete} complete workflows. Reducing these amounts will reduce your costs.
+                                    {tr('You have at least')} {counts.incomplete} {tr('incomplete and')} {counts.complete}{' '}
+                                    {tr('complete workflows. Reducing these amounts will reduce your costs.')}
                                 </CostOptimisationNudge>
                             )}
                             <div className='argo-table-list'>
@@ -312,28 +315,28 @@ export function WorkflowsList({match, location, history}: RouteComponentProps<an
                                         />
                                     </div>
                                     <div className='row small-11'>
-                                        <div className='columns small-2'>NAME</div>
-                                        <div className='columns small-1'>NAMESPACE</div>
+                                        <div className='columns small-2'>{tr('NAME')}</div>
+                                        <div className='columns small-1'>{tr('NAMESPACE')}</div>
                                         <div className='columns small-1'>
-                                            STARTED{' '}
+                                            {tr('STARTED')}{' '}
                                             <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormatStart} setStoredDisplayISOFormat={setStoredDisplayISOFormatStart} />
                                         </div>
                                         <div className='columns small-1'>
-                                            FINISHED{' '}
+                                            {tr('FINISHED')}{' '}
                                             <TimestampSwitch
                                                 storedDisplayISOFormat={storedDisplayISOFormatFinished}
                                                 setStoredDisplayISOFormat={setStoredDisplayISOFormatFinished}
                                             />
                                         </div>
-                                        <div className='columns small-1'>DURATION</div>
-                                        <div className='columns small-1'>PROGRESS</div>
-                                        <div className='columns small-2'>MESSAGE</div>
-                                        <div className='columns small-1'>DETAILS</div>
-                                        <div className='columns small-1'>ARCHIVED</div>
+                                        <div className='columns small-1'>{tr('DURATION')}</div>
+                                        <div className='columns small-1'>{tr('PROGRESS')}</div>
+                                        <div className='columns small-2'>{tr('MESSAGE')}</div>
+                                        <div className='columns small-1'>{tr('DETAILS')}</div>
+                                        <div className='columns small-1'>{tr('ARCHIVED')}</div>
                                         {(columns || []).map(col => {
                                             return (
                                                 <div className='columns small-1' key={col.key}>
-                                                    {col.name}
+                                                    {tr(col.name)}
                                                 </div>
                                             );
                                         })}

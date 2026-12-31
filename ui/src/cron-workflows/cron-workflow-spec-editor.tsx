@@ -2,6 +2,7 @@ import {Checkbox} from 'argo-ui/src/components/checkbox';
 import {Select} from 'argo-ui/src/components/select/select';
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {NumberInput} from '../shared/components/number-input';
 import {TextInput} from '../shared/components/text-input';
 import {ConcurrencyPolicy, CronWorkflowSpec} from '../shared/models';
@@ -12,7 +13,7 @@ export function CronWorkflowSpecEditor({onChange, spec}: {spec: CronWorkflowSpec
         <div className='white-box'>
             <div className='white-box__details'>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>Schedules</div>
+                    <div className='columns small-3'>{tr('Schedules')}</div>
                     <div className='columns small-9'>
                         {spec.schedules.map((schedule, index) => (
                             <>
@@ -23,7 +24,7 @@ export function CronWorkflowSpecEditor({onChange, spec}: {spec: CronWorkflowSpec
                     </div>
                 </div>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>When</div>
+                    <div className='columns small-3'>{tr('When')}</div>
                     <div className='columns small-9'>
                         {spec.when ? (
                             <TextInput value={spec.when} onChange={newCondition => onChange({...spec, when: newCondition})} />
@@ -33,17 +34,17 @@ export function CronWorkflowSpecEditor({onChange, spec}: {spec: CronWorkflowSpec
                     </div>
                 </div>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>Timezone</div>
+                    <div className='columns small-3'>{tr('Timezone')}</div>
                     <div className='columns small-9'>
                         <TextInput value={spec.timezone} onChange={timezone => onChange({...spec, timezone})} />
                     </div>
                 </div>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>Concurrency Policy</div>
+                    <div className='columns small-3'>{tr('Concurrency Policy')}</div>
                     <div className='columns small-9' style={{lineHeight: '30px'}}>
                         <Select
-                            placeholder='Select concurrency policy'
-                            options={['Allow', 'Forbid', 'Replace']}
+                            placeholder={tr('Select concurrency policy')}
+                            options={['Allow', 'Forbid', 'Replace'].map(value => ({value, title: tr(value)}))}
                             value={spec.concurrencyPolicy}
                             onChange={x =>
                                 onChange({
@@ -55,7 +56,7 @@ export function CronWorkflowSpecEditor({onChange, spec}: {spec: CronWorkflowSpec
                     </div>
                 </div>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>Starting Deadline Seconds</div>
+                    <div className='columns small-3'>{tr('Starting Deadline Seconds')}</div>
                     <div className='columns small-9'>
                         <NumberInput
                             value={spec.startingDeadlineSeconds}
@@ -69,7 +70,7 @@ export function CronWorkflowSpecEditor({onChange, spec}: {spec: CronWorkflowSpec
                     </div>
                 </div>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>Successful Jobs History Limit</div>
+                    <div className='columns small-3'>{tr('Successful Jobs History Limit')}</div>
                     <div className='columns small-9'>
                         <NumberInput
                             value={spec.successfulJobsHistoryLimit}
@@ -83,7 +84,7 @@ export function CronWorkflowSpecEditor({onChange, spec}: {spec: CronWorkflowSpec
                     </div>
                 </div>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>Failed Jobs History Limit</div>
+                    <div className='columns small-3'>{tr('Failed Jobs History Limit')}</div>
                     <div className='columns small-9'>
                         <NumberInput
                             value={spec.failedJobsHistoryLimit}
@@ -97,7 +98,7 @@ export function CronWorkflowSpecEditor({onChange, spec}: {spec: CronWorkflowSpec
                     </div>
                 </div>
                 <div className='row white-box__details-row'>
-                    <div className='columns small-3'>Suspended</div>
+                    <div className='columns small-3'>{tr('Suspended')}</div>
                     <div className='columns small-9'>
                         <Checkbox checked={spec.suspend} onChange={suspend => onChange({...spec, suspend})} />
                     </div>

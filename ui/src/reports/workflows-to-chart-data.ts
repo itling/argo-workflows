@@ -1,3 +1,4 @@
+import {tr} from '../i18n';
 import {denominator} from '../shared/duration';
 import {getColorForNodePhase, Workflow} from '../shared/models';
 
@@ -53,7 +54,7 @@ export function workflowsToChartData(workflows: Workflow[], limit: number) {
             options: {
                 title: {
                     display: true,
-                    text: 'Duration'
+                    text: tr('Duration')
                 },
                 legend: {display: false},
                 scales: {
@@ -66,7 +67,7 @@ export function workflowsToChartData(workflows: Workflow[], limit: number) {
                             },
                             scaleLabel: {
                                 display: true,
-                                labelString: 'Duration (seconds)'
+                                labelString: tr('Duration (seconds)')
                             }
                         }
                     ]
@@ -83,7 +84,7 @@ export function workflowsToChartData(workflows: Workflow[], limit: number) {
                             label: {
                                 enabled: true,
                                 position: 'left',
-                                content: 'Average'
+                                content: tr('Average')
                             }
                         }
                     ]
@@ -104,7 +105,7 @@ export function workflowsToChartData(workflows: Workflow[], limit: number) {
             options: {
                 title: {
                     display: true,
-                    text: 'Resources (not available for archived workflows)'
+                    text: tr('Resources (not available for archived workflows)')
                 },
                 scales: {
                     xAxes: [{}],

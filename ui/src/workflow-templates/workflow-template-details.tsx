@@ -5,6 +5,7 @@ import * as React from 'react';
 import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {Loading} from '../shared/components/loading';
@@ -83,38 +84,38 @@ export function WorkflowTemplateDetails({history, location, match}: RouteCompone
 
     return (
         <Page
-            title='Workflow Template Details'
+            title={tr('Workflow Template Details')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Workflow Templates', path: uiUrl('workflow-templates')},
+                    {title: tr('Workflow Templates'), path: uiUrl('workflow-templates')},
                     {title: namespace, path: uiUrl('workflow-templates/' + namespace)},
                     {title: name, path: uiUrl('workflow-templates/' + namespace + '/' + name)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Submit',
+                            title: tr('Submit'),
                             iconClassName: 'fa fa-plus',
                             disabled: edited,
                             action: () => setSidePanel('submit')
                         },
                         {
-                            title: 'Update',
+                            title: tr('Update'),
                             iconClassName: 'fa fa-save',
                             disabled: !edited,
                             action: () =>
                                 services.workflowTemplate
                                     .update(template, name, namespace)
                                     .then(resetTemplate)
-                                    .then(() => notifications.show({content: 'Updated', type: NotificationType.Success}))
+                                    .then(() => notifications.show({content: tr('Updated'), type: NotificationType.Success}))
                                     .then(() => setError(null))
                                     .catch(setError)
                         },
                         {
-                            title: 'Delete',
+                            title: tr('Delete'),
                             iconClassName: 'fa fa-trash',
                             action: () => {
-                                popup.confirm('confirm', 'Are you sure you want to delete this workflow template?').then(yes => {
+                                popup.confirm('confirm', tr('Are you sure you want to delete this workflow template?')).then(yes => {
                                     if (yes) {
                                         services.workflowTemplate
                                             .delete(name, namespace)
@@ -126,13 +127,14 @@ export function WorkflowTemplateDetails({history, location, match}: RouteCompone
                             }
                         },
                         {
-                            title: 'Share',
+                            title: tr('Share'),
                             iconClassName: 'fa fa-share-alt',
                             action: () => setSidePanel('share')
                         }
                     ]
                 }
-            }}>
+            }}
+        >
             <>
                 <ErrorNotice error={error} />
                 {!template ? (
@@ -170,8 +172,8 @@ export function WorkflowTemplateDetails({history, location, match}: RouteCompone
             <>
                 <ErrorNotice error={error} />
                 {!workflows ? (
-                    <ZeroState title='No completed workflow templates'>
-                        <p> You can create new workflow templates here or using the CLI. </p>
+                    <ZeroState title={tr('No completed workflow templates')}>
+                        <p> {tr('You can create new workflow templates here or using the CLI.')} </p>
                     </ZeroState>
                 ) : (
                     <WorkflowDetailsList workflows={workflows} columns={columns} />

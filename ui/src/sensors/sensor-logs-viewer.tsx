@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react';
 import {Observable} from 'rxjs';
 import {filter, map, publishReplay, refCount} from 'rxjs/operators';
 
+import {tr} from '../i18n';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {Links} from '../shared/components/links';
 import {Sensor} from '../shared/models';
@@ -54,17 +55,18 @@ export function SensorLogsViewer({
         <div>
             <div className='row'>
                 <div className='columns small-3 medium-2'>
-                    <p>Triggers</p>
+                    <p>{tr('Triggers')}</p>
                     <div style={{marginBottom: '1em'}}>
                         <div
                             key='all'
                             onClick={() => {
                                 onClick(`${namespace}/Sensor/${sensor.metadata.name}`);
-                            }}>
+                            }}
+                        >
                             {!selectedTrigger && <i className='fa fa-angle-right' />}
                             {!!selectedTrigger && <span>&nbsp;&nbsp;</span>}
                             <a>
-                                <span title='all'>all</span>
+                                <span title={tr('all')}>{tr('all')}</span>
                             </a>
                         </div>
                         {!!sensor &&
@@ -73,7 +75,8 @@ export function SensorLogsViewer({
                                     key={x.template.name}
                                     onClick={() => {
                                         onClick(`${namespace}/Trigger/${sensor.metadata.name}/${x.template.name}`);
-                                    }}>
+                                    }}
+                                >
                                     {selectedTrigger === x.template.name && <i className='fa fa-angle-right' />}
                                     {selectedTrigger !== x.template.name && <span>&nbsp;&nbsp;</span>}
                                     <a>
@@ -87,7 +90,7 @@ export function SensorLogsViewer({
                 <div className='columns small-9 medium-10'>
                     {!logLoaded ? (
                         <p>
-                            <i className='fa fa-circle-notch fa-spin' /> Waiting for data...
+                            <i className='fa fa-circle-notch fa-spin' /> {tr('Waiting for data...')}
                         </p>
                     ) : (
                         <FullHeightLogsViewer

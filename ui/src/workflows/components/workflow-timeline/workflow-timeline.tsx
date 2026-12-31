@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, {useEffect, useRef, useState} from 'react';
 import {fromEvent, interval, Subscription} from 'rxjs';
 
+import {tr} from '../../../i18n';
 import * as models from '../../../shared/models';
 import {shortNodeName} from '../../utils';
 
@@ -66,7 +67,7 @@ export function WorkflowTimeline(props: WorkflowTimelineProps) {
     }
 
     if (!props.workflow.status.nodes) {
-        return <p>No nodes</p>;
+        return <p>{tr('No nodes')}</p>;
     }
 
     const nodes = Object.keys(props.workflow.status.nodes)
@@ -129,7 +130,8 @@ export function WorkflowTimeline(props: WorkflowTimelineProps) {
                     <div
                         key={node.id}
                         className={classNames('workflow-timeline__row', {'workflow-timeline__row--selected': node.id === props.selectedNodeId})}
-                        onClick={() => props.nodeClicked && props.nodeClicked(node)}>
+                        onClick={() => props.nodeClicked && props.nodeClicked(node)}
+                    >
                         <div className='workflow-timeline__node-name'>
                             <span title={shortNodeName(node)}>{shortNodeName(node)}</span>
                         </div>

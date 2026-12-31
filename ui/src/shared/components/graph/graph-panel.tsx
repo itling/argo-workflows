@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {ScopedLocalStorage} from '../../scoped-local-storage';
 import {FilterDropDown} from '../filter-drop-down';
 import {Icon} from '../icon';
@@ -180,27 +181,27 @@ export function GraphPanel(props: Props) {
                             }
                         ]}
                     />
-                    <a onClick={() => setHorizontal(s => !s)} title='Horizontal/vertical layout'>
+                    <a onClick={() => setHorizontal(s => !s)} title={tr('Horizontal/vertical layout')}>
                         <i className={`fa ${horizontal ? 'fa-long-arrow-alt-right' : 'fa-long-arrow-alt-down'} fa-fw`} />
                     </a>
-                    <a onClick={() => setNodeSize(s => s * 1.2)} title='Zoom in'>
+                    <a onClick={() => setNodeSize(s => s * 1.2)} title={tr('Zoom in')}>
                         <i className='fa fa-search-plus fa-fw' />
                     </a>
-                    <a onClick={() => setNodeSize(s => s / 1.2)} title='Zoom out'>
+                    <a onClick={() => setNodeSize(s => s / 1.2)} title={tr('Zoom out')}>
                         <i className='fa fa-search-minus fa-fw' />
                     </a>
-                    <a onClick={() => setFast(s => !s)} title='Use faster, but less pretty renderer' className={fast ? 'active' : ''}>
+                    <a onClick={() => setFast(s => !s)} title={tr('Use faster, but less pretty renderer')} className={fast ? 'active' : ''}>
                         <i className='fa fa-bolt fa-fw' />
                     </a>
                     {props.options}
                     <div className='node-search-bar'>
-                        <TextInput value={nodeSearchKeyword} onChange={v => setNodeSearchKeyword(v)} placeholder={'Search'} />
+                        <TextInput value={nodeSearchKeyword} onChange={v => setNodeSearchKeyword(v)} placeholder={tr('Search')} />
                     </div>
                 </div>
             )}
             <div className={'graph ' + props.classNames} style={{paddingTop: 35}}>
                 {props.graph.nodes.size === 0 ? (
-                    <p>Nothing to show</p>
+                    <p>{tr('Nothing to show')}</p>
                 ) : (
                     <svg key='graph' width={width + nodeSize * 2} height={height + nodeSize * 2}>
                         <defs>
@@ -255,7 +256,8 @@ export function GraphPanel(props: Props) {
                                         <g
                                             className={`node ${label.classNames || ''} ${props.selectedNode === n ? ' selected' : ''}`}
                                             style={{strokeWidth: nodeSize / 15}}
-                                            onClick={() => props.onNodeSelect && props.onNodeSelect(n)}>
+                                            onClick={() => props.onNodeSelect && props.onNodeSelect(n)}
+                                        >
                                             {((props.iconShapes || {})[label.genre] || props.defaultIconShape) === 'circle' ? (
                                                 <circle r={nodeSize / 2} className='bg' />
                                             ) : (

@@ -4,6 +4,7 @@ import * as React from 'react';
 import {useContext, useEffect, useState} from 'react';
 import {Link, RouteComponentProps} from 'react-router-dom';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {ExampleManifests} from '../shared/components/example-manifests';
@@ -64,15 +65,15 @@ export function ClusterWorkflowTemplateList({history, location}: RouteComponentP
         }
         const learnMore = (
             <a href='https://argo-workflows.readthedocs.io/en/latest/cluster-workflow-templates/' target='_blank' rel='noreferrer'>
-                Learn more
+                {tr('Learn more')}
             </a>
         );
         if (templates.length === 0) {
             return (
-                <ZeroState title='No cluster workflow templates'>
-                    <p>You can create new templates here or using the CLI.</p>
+                <ZeroState title={tr('No cluster workflow templates')}>
+                    <p>{tr('You can create new templates here or using the CLI.')}</p>
                     <p>
-                        <ExampleManifests />. {learnMore}.
+                        <ExampleManifests /> {learnMore}
                     </p>
                 </ZeroState>
             );
@@ -82,9 +83,9 @@ export function ClusterWorkflowTemplateList({history, location}: RouteComponentP
                 <div className='argo-table-list'>
                     <div className='row argo-table-list__head'>
                         <div className='columns small-1' />
-                        <div className='columns small-5'>NAME</div>
+                        <div className='columns small-5'>{tr('NAME')}</div>
                         <div className='columns small-3'>
-                            CREATED <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
+                            {tr('CREATED')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
                         </div>
                     </div>
                     {templates.map(t => (
@@ -104,7 +105,7 @@ export function ClusterWorkflowTemplateList({history, location}: RouteComponentP
                     ))}
                 </div>
                 <Footnote>
-                    <InfoIcon /> Cluster scoped Workflow templates are reusable templates you can create new workflows from. <ExampleManifests />. {learnMore}.
+                    <InfoIcon /> {tr('Cluster scoped Workflow templates are reusable templates you can create new workflows from.')} <ExampleManifests /> {learnMore}
                 </Footnote>
             </>
         );
@@ -112,19 +113,20 @@ export function ClusterWorkflowTemplateList({history, location}: RouteComponentP
 
     return (
         <Page
-            title='Cluster Workflow Templates'
+            title={tr('Cluster Workflow Templates')}
             toolbar={{
-                breadcrumbs: [{title: 'Cluster Workflow Templates', path: uiUrl('cluster-workflow-templates')}],
+                breadcrumbs: [{title: tr('Cluster Workflow Templates'), path: uiUrl('cluster-workflow-templates')}],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Create New Cluster Workflow Template',
+                            title: tr('Create New Cluster Workflow Template'),
                             iconClassName: 'fa fa-plus',
                             action: () => setSidePanel('new')
                         }
                     ]
                 }
-            }}>
+            }}
+        >
             {renderTemplates()}
             <SlidingPanel isShown={sidePanel !== null} onClose={() => setSidePanel(null)}>
                 <ClusterWorkflowTemplateCreator onCreate={wf => navigation.goto(uiUrl(`cluster-workflow-templates/${wf.metadata.name}`))} />

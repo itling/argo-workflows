@@ -7,6 +7,7 @@ import {useContext, useEffect, useRef, useState} from 'react';
 import {Link, RouteComponentProps} from 'react-router-dom';
 
 import {ID} from '../event-flow/id';
+import {tr} from '../i18n';
 import {statusIconClasses} from '../sensors/utils';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
@@ -30,7 +31,7 @@ import {EventSourceLogsViewer} from './event-source-log-viewer';
 
 const learnMore = (
     <a href='https://argoproj.github.io/argo-events/concepts/event_source/' target='_blank' rel='noreferrer'>
-        Learn more
+        {tr('Learn more')}
     </a>
 );
 
@@ -100,31 +101,32 @@ export function EventSourceList({match, location, history}: RouteComponentProps<
 
     return (
         <Page
-            title='Event Sources'
+            title={tr('Event Sources')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Event Sources', path: uiUrl('event-sources')},
+                    {title: tr('Event Sources'), path: uiUrl('event-sources')},
                     {title: namespace, path: uiUrl('event-sources/' + namespace)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Create New EventSource',
+                            title: tr('Create New EventSource'),
                             iconClassName: 'fa fa-plus',
                             action: () => setSidePanel(true)
                         }
                     ]
                 },
                 tools: [<NamespaceFilter key='namespace-filter' value={namespace} onChange={setNamespace} extraNamespaces={nsUtils.getUniqueNamespaces(eventSources)} />]
-            }}>
+            }}
+        >
             <ErrorNotice error={error} />
             {loading && <Loading />}
             {zeroState && (
-                <ZeroState title='No event sources'>
+                <ZeroState title={tr('No event sources')}>
                     <p>
-                        An event source defines what events can be used to trigger actions. Typical event sources are calender (to create events on schedule) GitHub or GitLab (to
-                        create events for Git pushes), or MinIO (to create events for file drops). Each event source publishes messages to the event bus so that sensors can listen
-                        for them.
+                        {tr(
+                            'An event source defines what events can be used to trigger actions. Typical event sources are calender (to create events on schedule) GitHub or GitLab (to create events for Git pushes), or MinIO (to create events for file drops). Each event source publishes messages to the event bus so that sensors can listen for them.'
+                        )}
                     </p>
                     <p>{learnMore}.</p>
                 </ZeroState>
@@ -134,18 +136,19 @@ export function EventSourceList({match, location, history}: RouteComponentProps<
                     <div className='argo-table-list'>
                         <div className='row argo-table-list__head'>
                             <div className='columns small-1' />
-                            <div className='columns small-4'>NAME</div>
-                            <div className='columns small-3'>NAMESPACE</div>
+                            <div className='columns small-4'>{tr('NAME')}</div>
+                            <div className='columns small-3'>{tr('NAMESPACE')}</div>
                             <div className='columns small-2'>
-                                CREATED <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
+                                {tr('CREATED')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
                             </div>
-                            <div className='columns small-2'>LOGS</div>
+                            <div className='columns small-2'>{tr('LOGS')}</div>
                         </div>
                         {eventSources.map(es => (
                             <Link
                                 className='row argo-table-list__row'
                                 key={`${es.metadata.namespace}/${es.metadata.name}`}
-                                to={uiUrl(`event-sources/${es.metadata.namespace}/${es.metadata.name}`)}>
+                                to={uiUrl(`event-sources/${es.metadata.namespace}/${es.metadata.name}`)}
+                            >
                                 <div className='columns small-1'>
                                     <i className={classNames('fa', statusIconClasses(es.status != null ? es.status.conditions : [], 'fas fa-bolt'))} />
                                 </div>
@@ -158,7 +161,8 @@ export function EventSourceList({match, location, history}: RouteComponentProps<
                                     <div
                                         onClick={() => {
                                             setSelectedNode(`${es.metadata.namespace}/event-sources/${es.metadata.name}`);
-                                        }}>
+                                        }}
+                                    >
                                         <i className='fa fa-bars' />
                                     </div>
                                 </div>
@@ -166,7 +170,7 @@ export function EventSourceList({match, location, history}: RouteComponentProps<
                         ))}
                     </div>
                     <Footnote>
-                        <a onClick={() => navigation.goto(uiUrl('event-flow/' + namespace))}>Show event-flow page</a>
+                        <a onClick={() => navigation.goto(uiUrl('event-flow/' + namespace))}>{tr('Show event-flow page')}</a>
                     </Footnote>
                 </>
             )}
@@ -186,12 +190,12 @@ export function EventSourceList({match, location, history}: RouteComponentProps<
                             onTabSelected={setTab}
                             tabs={[
                                 {
-                                    title: 'LOGS',
+                                    title: tr('LOGS'),
                                     key: 'logs',
                                     content: <EventSourceLogsViewer namespace={namespace} selectedEvent={selected.key} eventSource={selected.value} onClick={setSelectedNode} />
                                 },
                                 {
-                                    title: 'EVENTS',
+                                    title: tr('EVENTS'),
                                     key: 'events',
                                     content: <EventsPanel kind='EventSources' namespace={selected.namespace} name={selected.name} />
                                 }

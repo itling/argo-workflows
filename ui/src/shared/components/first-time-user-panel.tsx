@@ -1,6 +1,8 @@
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../../i18n';
+
 // This wraps the children components in a FTU which allows you to provide an explanation of how to use the feature.
 // The child components are hidden behind the panel until the users dismissed the panel by clicking "Continue".
 // The fact the users dismissed the panel is persisted in local storage and the panel not show again.
@@ -17,7 +19,7 @@ export const FirstTimeUserPanel = ({id, explanation, children, style}: {id: stri
             <div className='white-box' style={{textAlign: 'center', ...style}}>
                 <p>{explanation}</p>
                 <p>
-                    <a onClick={() => setDismissed(true)}>Continue</a>
+                    <a onClick={() => setDismissed(true)}>{tr('Continue')}</a>
                 </p>
             </div>
         );

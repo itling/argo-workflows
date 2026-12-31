@@ -4,6 +4,7 @@ import * as React from 'react';
 import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router-dom';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {ExampleManifests} from '../shared/components/example-manifests';
@@ -28,7 +29,7 @@ import './cron-workflow-list.scss';
 
 const learnMore = (
     <a href='https://argo-workflows.readthedocs.io/en/latest/cron-workflows/' target='_blank' rel='noreferrer'>
-        Learn more
+        {tr('Learn more')}
     </a>
 );
 
@@ -92,22 +93,23 @@ export function CronWorkflowList({match, location, history}: RouteComponentProps
 
     return (
         <Page
-            title='Cron Workflows'
+            title={tr('Cron Workflows')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Cron Workflows', path: uiUrl('cron-workflows')},
+                    {title: tr('Cron Workflows'), path: uiUrl('cron-workflows')},
                     {title: namespace, path: uiUrl('cron-workflows/' + namespace)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Create New Cron Workflow',
+                            title: tr('Create New Cron Workflow'),
                             iconClassName: 'fa fa-plus',
                             action: () => setSidePanel(true)
                         }
                     ]
                 }
-            }}>
+            }}
+        >
             <div className='row'>
                 <div className='columns small-12 xlarge-2'>
                     <div>
@@ -129,10 +131,10 @@ export function CronWorkflowList({match, location, history}: RouteComponentProps
                     {!cronWorkflows ? (
                         <Loading />
                     ) : cronWorkflows.length === 0 ? (
-                        <ZeroState title='No cron workflows'>
-                            <p>You can create new cron workflows here or using the CLI.</p>
+                        <ZeroState title={tr('No cron workflows')}>
+                            <p>{tr('You can create new cron workflows here or using the CLI.')}</p>
                             <p>
-                                <ExampleManifests />. {learnMore}.
+                                <ExampleManifests /> {learnMore}
                             </p>
                         </ZeroState>
                     ) : (
@@ -140,17 +142,17 @@ export function CronWorkflowList({match, location, history}: RouteComponentProps
                             <div className='argo-table-list'>
                                 <div className='row argo-table-list__head'>
                                     <div className='columns small-1' />
-                                    <div className='columns small-2'>NAME</div>
-                                    <div className='columns small-2'>NAMESPACE</div>
-                                    <div className='columns small-1'>TimeZone</div>
-                                    <div className='columns small-1'>SCHEDULES</div>
+                                    <div className='columns small-2'>{tr('NAME')}</div>
+                                    <div className='columns small-2'>{tr('NAMESPACE')}</div>
+                                    <div className='columns small-1'>{tr('TimeZone')}</div>
+                                    <div className='columns small-1'>{tr('SCHEDULES')}</div>
                                     <div className='columns small-1' />
                                     <div className='columns small-2'>
-                                        CREATED{' '}
+                                        {tr('CREATED')}{' '}
                                         <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormatCreation} setStoredDisplayISOFormat={setStoredDisplayISOFormatCreation} />
                                     </div>
                                     <div className='columns small-2'>
-                                        NEXT RUN{' '}
+                                        {tr('NEXT RUN')}{' '}
                                         <TimestampSwitch
                                             storedDisplayISOFormat={storedDisplayISOFormatNextScheduled}
                                             setStoredDisplayISOFormat={setStoredDisplayISOFormatNextScheduled}
@@ -169,8 +171,8 @@ export function CronWorkflowList({match, location, history}: RouteComponentProps
                                 })}
                             </div>
                             <Footnote>
-                                <InfoIcon /> Cron workflows are workflows that run on a preset schedule. Next scheduled run assumes workflow-controller is in UTC.{' '}
-                                <ExampleManifests />. {learnMore}.
+                                <InfoIcon /> {tr('Cron workflows are workflows that run on a preset schedule. Next scheduled run assumes workflow-controller is in UTC.')}{' '}
+                                <ExampleManifests /> {learnMore}
                             </Footnote>
                         </>
                     )}

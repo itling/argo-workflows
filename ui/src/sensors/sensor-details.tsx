@@ -5,6 +5,7 @@ import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router';
 
 import {ID} from '../event-flow/id';
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {Node} from '../shared/components/graph/types';
@@ -78,33 +79,33 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
 
     return (
         <Page
-            title='Sensor Details'
+            title={tr('Sensor Details')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Sensors', path: uiUrl('sensors')},
+                    {title: tr('Sensors'), path: uiUrl('sensors')},
                     {title: namespace, path: uiUrl('sensors/' + namespace)},
                     {title: name, path: uiUrl('sensors/' + namespace + '/' + name)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Update',
+                            title: tr('Update'),
                             iconClassName: 'fa fa-save',
                             disabled: !edited,
                             action: () =>
                                 services.sensor
                                     .update(sensor, namespace)
                                     .then(resetSensor)
-                                    .then(() => notifications.show({content: 'Updated', type: NotificationType.Success}))
+                                    .then(() => notifications.show({content: tr('Updated'), type: NotificationType.Success}))
                                     .then(() => setError(null))
                                     .catch(setError)
                         },
                         {
-                            title: 'Delete',
+                            title: tr('Delete'),
                             iconClassName: 'fa fa-trash',
                             disabled: edited,
                             action: () => {
-                                popup.confirm('Confirm', `Are you sure you want to delete this sensor object?\nThere is no undo.`).then(yes => {
+                                popup.confirm(tr('Confirm'), tr('Are you sure you want to delete this sensor object? There is no undo.')).then(yes => {
                                     if (yes) {
                                         services.sensor
                                             .delete(name, namespace)
@@ -116,7 +117,7 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
                             }
                         },
                         {
-                            title: 'Logs',
+                            title: tr('Logs'),
                             iconClassName: 'fa fa-bars',
                             disabled: false,
                             action: () => {
@@ -125,7 +126,8 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
                         }
                     ]
                 }
-            }}>
+            }}
+        >
             <>
                 <ErrorNotice error={error} />
                 {!sensor ? (

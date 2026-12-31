@@ -3,6 +3,7 @@ import * as React from 'react';
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 
+import {tr} from '../../../i18n';
 import {ANNOTATION_DESCRIPTION, ANNOTATION_TITLE} from '../../../shared/annotations';
 import {uiUrl} from '../../../shared/base';
 import {DurationPanel} from '../../../shared/components/duration-panel';
@@ -59,7 +60,8 @@ export function WorkflowsRow(props: WorkflowsRowProps) {
                             pathname: uiUrl(`workflows/${wf.metadata.namespace}/${wf.metadata.name}`),
                             search: `?uid=${wf.metadata.uid}`
                         }}
-                        className='columns small-2'>
+                        className='columns small-2'
+                    >
                         <div className={description.length ? 'wf-rows-name' : ''} aria-valuetext={markdown}>
                             <SuspenseReactMarkdownGfm markdown={markdown} />
                         </div>
@@ -84,26 +86,27 @@ export function WorkflowsRow(props: WorkflowsRowProps) {
                                     e.preventDefault();
                                     setHideDrawer(!hideDrawer);
                                 }}
-                                className={`workflows-row__action workflows-row__action--${hideDrawer ? 'show' : 'hide'}`}>
+                                className={`workflows-row__action workflows-row__action--${hideDrawer ? 'show' : 'hide'}`}
+                            >
                                 {hideDrawer ? (
                                     <span>
-                                        SHOW <i className='fas fa-caret-down' />{' '}
+                                        {tr('SHOW')} <i className='fas fa-caret-down' />{' '}
                                     </span>
                                 ) : (
                                     <span>
-                                        HIDE <i className='fas fa-caret-up' />
+                                        {tr('HIDE')} <i className='fas fa-caret-up' />
                                     </span>
                                 )}
                             </div>
                         </div>
                     </div>
-                    <div className='columns small-1'>{isArchivedWorkflow(wf) ? 'true' : 'false'}</div>
+                    <div className='columns small-1'>{tr(isArchivedWorkflow(wf) ? 'true' : 'false')}</div>
                     {(props.columns || []).map(column => {
                         // best not to make any assumptions and wait until this data is filled
                         const value = (column.type === 'label' ? wf?.metadata?.labels?.[column.key] : wf?.metadata?.annotations?.[column.key]) ?? 'unknown';
                         return (
                             <div key={column.name} className='columns small-1'>
-                                {value}
+                                {column.key === 'workflows.argoproj.io/completed' ? tr(value) : value}
                             </div>
                         );
                     })}

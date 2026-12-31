@@ -1,6 +1,7 @@
 import {Ticker} from 'argo-ui/src/components/ticker';
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {ago} from '../duration';
 import useTimestamp, {TIMESTAMP_KEYS} from '../use-timestamp';
 import {Tooltip} from './tooltip';
@@ -43,7 +44,7 @@ export function Timestamp({date, timestampKey, displayLocalDateTime, displayISOF
 
 export function TimestampSwitch({storedDisplayISOFormat, setStoredDisplayISOFormat}: {storedDisplayISOFormat: boolean; setStoredDisplayISOFormat: (value: boolean) => void}) {
     return (
-        <Tooltip content={storedDisplayISOFormat ? 'Switch to relative time format' : 'Switch to ISO time format'}>
+        <Tooltip content={storedDisplayISOFormat ? tr('Switch to relative time format') : tr('Switch to ISO time format')}>
             <a>
                 <i
                     className={'fa fa-clock'}

@@ -2,6 +2,7 @@ import {Page} from 'argo-ui/src/components/page/page';
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {Notice} from '../shared/components/notice';
@@ -26,67 +27,67 @@ export function UserInfo() {
     }, []);
 
     return (
-        <Page title='User Info' toolbar={{breadcrumbs: [{title: 'User Info'}]}}>
+        <Page title={tr('User Info')} toolbar={{breadcrumbs: [{title: tr('User Info')}]}}>
             <ErrorNotice error={error} />
             <Notice>
                 <h3>
-                    <i className='fa fa-user-alt' /> User Info
+                    <i className='fa fa-user-alt' /> {tr('User Info')}
                 </h3>
                 {userInfo && (
                     <>
                         {userInfo.issuer && (
                             <dl>
-                                <dt>Issuer:</dt>
+                                <dt>{tr('Issuer:')}</dt>
                                 <dd>{userInfo.issuer}</dd>
                             </dl>
                         )}
                         {userInfo.subject && (
                             <dl>
-                                <dt>Subject:</dt>
+                                <dt>{tr('Subject:')}</dt>
                                 <dd>{userInfo.subject}</dd>
                             </dl>
                         )}
                         {userInfo.groups && userInfo.groups.length > 0 && (
                             <dl>
-                                <dt>Groups:</dt>
+                                <dt>{tr('Groups:')}</dt>
                                 {/* Sort alphabetically to ensure readability when there are many groups */}
                                 <dd>{[...userInfo.groups].sort().join(', ')}</dd>
                             </dl>
                         )}
                         {userInfo.name && (
                             <dl>
-                                <dt>Name:</dt>
+                                <dt>{tr('Name:')}</dt>
                                 <dd>{userInfo.name}</dd>
                             </dl>
                         )}
                         {userInfo.email && (
                             <dl>
-                                <dt>Email:</dt>
+                                <dt>{tr('Email:')}</dt>
                                 <dd>{userInfo.email}</dd>
                             </dl>
                         )}
                         {userInfo.emailVerified && (
                             <dl>
-                                <dt>Email Verified:</dt>
+                                <dt>{tr('Email Verified:')}</dt>
                                 <dd>{userInfo.emailVerified}</dd>
                             </dl>
                         )}
                         {userInfo.serviceAccountName && (
                             <dl>
-                                <dt>Service Account:</dt>
+                                <dt>{tr('Service Account:')}</dt>
                                 <dd>{userInfo.serviceAccountName}</dd>
                             </dl>
                         )}
                         {userInfo.serviceAccountNamespace && (
                             <dl>
-                                <dt>Service Account Namespace:</dt>
+                                <dt>{tr('Service Account Namespace:')}</dt>
                                 <dd>{userInfo.serviceAccountNamespace}</dd>
                             </dl>
                         )}
                     </>
                 )}
                 <a className='argo-button argo-button--base-o' href={uiUrl('login')}>
-                    <i className='fa fa-shield-alt' /> Login / Logout
+                    <i className='fa fa-shield-alt' /> {tr('Login / Logout')}
                 </a>
             </Notice>
             <CliHelp />

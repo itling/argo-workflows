@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {ErrorIcon, WarningIcon} from './components/fa-icons';
 import {Condition, ConditionType} from './models';
 
@@ -61,7 +62,7 @@ export function ConditionsPanel(props: Props) {
                     return (
                         <div key={condition.type} style={{lineHeight: '120%', marginTop: '16px'}}>
                             {getConditionIcon(condition.type)}
-                            <span className='condition-panel__type'>{condition.type}</span>
+                            <span className='condition-panel__type'>{tr(condition.type)}</span>
                             {': ' + (condition.message || condition.status)}
                         </div>
                     );

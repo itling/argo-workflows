@@ -3,6 +3,7 @@ import {Ticker} from 'argo-ui/src/components/ticker';
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {Button} from '../../../shared/components/button';
 import {ClipboardText} from '../../../shared/components/clipboard-text';
 import {DurationPanel} from '../../../shared/components/duration-panel';
@@ -102,49 +103,49 @@ function WorkflowNodeSummary(props: Props) {
     const podName = getPodName(workflow, node);
 
     const attributes = [
-        {title: 'NAME', value: <ClipboardText text={props.node.name} />},
+        {title: tr('NAME'), value: <ClipboardText text={props.node.name} />},
         {title: 'ID', value: <ClipboardText text={props.node.id} />},
-        {title: 'TYPE', value: props.node.type},
+        {title: tr('TYPE'), value: props.node.type},
         {
-            title: 'PHASE',
+            title: tr('PHASE'),
             value: <Phase value={props.node.phase} />
         },
         ...(props.node.message
             ? [
                   {
-                      title: 'MESSAGE',
+                      title: tr('MESSAGE'),
                       value: <span className='workflow-node-info__multi-line'>{props.node.message}</span>
                   }
               ]
             : []),
-        {title: 'START TIME', value: <DisplayWorkflowTime date={props.node.startedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_NODE_STARTED} />},
-        {title: 'END TIME', value: <DisplayWorkflowTime date={props.node.finishedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_NODE_FINISHED} />},
+        {title: tr('START TIME'), value: <DisplayWorkflowTime date={props.node.startedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_NODE_STARTED} />},
+        {title: tr('END TIME'), value: <DisplayWorkflowTime date={props.node.finishedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_NODE_FINISHED} />},
         {
-            title: 'DURATION',
+            title: tr('DURATION'),
             value: <Ticker>{now => <DurationPanel duration={nodeDuration(props.node, now)} phase={props.node.phase} estimatedDuration={props.node.estimatedDuration} />}</Ticker>
         },
-        {title: 'PROGRESS', value: props.node.progress || '-'},
+        {title: tr('PROGRESS'), value: props.node.progress || '-'},
         {
-            title: 'MEMOIZATION',
+            title: tr('MEMOIZATION'),
             value: (
                 <InlineTable
                     rows={
                         props.node.memoizationStatus
                             ? [
                                   {
-                                      left: <div> KEY </div>,
+                                      left: <div> {tr('KEY')} </div>,
                                       right: <div> {props.node.memoizationStatus.key} </div>
                                   },
                                   {
-                                      left: <div> CACHE NAME </div>,
+                                      left: <div> {tr('CACHE NAME')} </div>,
                                       right: <div> {props.node.memoizationStatus.cacheName} </div>
                                   },
                                   {
-                                      left: <div> HIT? </div>,
-                                      right: <div> {props.node.memoizationStatus.hit ? 'YES' : 'NO'} </div>
+                                      left: <div> {tr('HIT?')} </div>,
+                                      right: <div> {props.node.memoizationStatus.hit ? tr('YES') : tr('NO')} </div>
                                   }
                               ]
-                            : [{left: <div> N/A </div>, right: null}]
+                            : [{left: <div> {tr('N/A')} </div>, right: null}]
                     }
                 />
             )
@@ -154,22 +155,22 @@ function WorkflowNodeSummary(props: Props) {
         attributes.splice(
             2,
             0,
-            {title: 'POD NAME', value: <ClipboardText text={podName} />},
+            {title: tr('POD NAME'), value: <ClipboardText text={podName} />},
             {
-                title: 'HOST NODE NAME',
+                title: tr('HOST NODE NAME'),
                 value: <ClipboardText text={props.node.hostNodeName} />
             }
         );
     }
     if (props.node.type === 'Retry') {
         attributes.push({
-            title: 'FAIL HOSTS',
+            title: tr('FAIL HOSTS'),
             value: <pre className='workflow-node-info__multi-line'>{failHosts(props.node, props.workflow)}</pre>
         });
     }
     if (props.node.resourcesDuration) {
         attributes.push({
-            title: 'RESOURCES DURATION',
+            title: tr('RESOURCES DURATION'),
             value: <ResourcesDuration resourcesDuration={props.node.resourcesDuration} />
         });
     }
@@ -183,27 +184,27 @@ function WorkflowNodeSummary(props: Props) {
             <div>
                 {props.node.type === 'Suspend' && props.onResume && (
                     <Button icon='play' onClick={() => props.onResume()}>
-                        RESUME
+                        {tr('RESUME')}
                     </Button>
                 )}{' '}
                 {props.node.type !== 'Container' && props.onShowYaml && (
                     <Button icon='file-code' onClick={() => props.onShowYaml(props.node.id)}>
-                        MANIFEST
+                        {tr('MANIFEST')}
                     </Button>
                 )}{' '}
                 {props.onRetryNode && ['Succeeded', 'Failed'].includes(props.node.phase) && (
                     <Button icon='undo-alt' onClick={() => props.onRetryNode()}>
-                        RETRY NODE
+                        {tr('RETRY NODE')}
                     </Button>
                 )}{' '}
                 {props.node.type === 'Pod' && props.onShowContainerLogs && (
                     <Button onClick={() => showLogs()} icon='bars'>
-                        LOGS
+                        {tr('LOGS')}
                     </Button>
                 )}{' '}
                 {props.node.type === 'Pod' && props.onShowEvents && (
                     <Button icon='bell' onClick={() => props.onShowEvents()}>
-                        EVENTS
+                        {tr('EVENTS')}
                     </Button>
                 )}{' '}
                 {props.node.type === 'Container' && props.onShowContainerLogs && (
@@ -216,8 +217,9 @@ function WorkflowNodeSummary(props: Props) {
                                 Object.keys(props.workflow.status.nodes).find(key => props.workflow.status.nodes[key].name === props.node.name.replace(/.[^.]*$/, '')),
                                 props.node.name.replace(/.*\./, '')
                             )
-                        }>
-                        logs
+                        }
+                    >
+                        {tr('logs')}
                     </Button>
                 )}{' '}
                 {props.node.type === 'Pod' && (
@@ -244,7 +246,7 @@ function WorkflowNodeSummary(props: Props) {
 
 const WorkflowNodeInputs = (props: Props) => (
     <>
-        <h5>Inputs</h5>
+        <h5>{tr('Inputs')}</h5>
         <WorkflowNodeParameters parameters={props.node.inputs && props.node.inputs.parameters} />
         <WorkflowNodeArtifacts {...props} isInput={true} artifacts={props.node.inputs && props.node.inputs.artifacts} />
     </>
@@ -252,7 +254,7 @@ const WorkflowNodeInputs = (props: Props) => (
 
 const WorkflowNodeOutputs = (props: Props) => (
     <>
-        <h5>Outputs</h5>
+        <h5>{tr('Outputs')}</h5>
         <div className='white-box'>
             <div className='white-box__details'>
                 <div className='row'>
@@ -273,13 +275,13 @@ function WorkflowNodeParameters({parameters}: {parameters: models.Parameter[]}) 
                 {parameters && parameters.length > 0 ? (
                     <>
                         <div className='row white-box__details-row' key='title'>
-                            <p>Parameters</p>
+                            <p>{tr('Parameters')}</p>
                         </div>
                         <AttributeRows key='attrs' attributes={parameters.map(x => ({title: x.name, value: x.value}))} />
                     </>
                 ) : (
                     <div className='row'>
-                        <div className='columns small-12 text-center'>No parameters</div>
+                        <div className='columns small-12 text-center'>{tr('No parameters')}</div>
                     </div>
                 )}
             </div>
@@ -290,21 +292,21 @@ function WorkflowNodeParameters({parameters}: {parameters: models.Parameter[]}) 
 const WorkflowNodeResult = ({result}: {result: string}) =>
     result ? (
         <>
-            <div className='columns small-3'>Result</div>
+            <div className='columns small-3'>{tr('Result')}</div>
             <div className='columns small-3'>{result}</div>
         </>
     ) : (
-        <div className='columns small-6 text-center'>No result</div>
+        <div className='columns small-6 text-center'>{tr('No result')}</div>
     );
 
 const WorkflowNodeExitCode = ({exitCode}: {exitCode: number}) =>
     exitCode ? (
         <>
-            <div className='columns small-3'>Exit code</div>
+            <div className='columns small-3'>{tr('Exit code')}</div>
             <div className='columns small-3'>{exitCode}</div>
         </>
     ) : (
-        <div className='columns 6 text-center'>No exit code</div>
+        <div className='columns 6 text-center'>{tr('No exit code')}</div>
     );
 
 function hasEnv(container: models.kubernetes.Container | models.UserContainer | models.Script): container is models.kubernetes.Container | models.UserContainer {
@@ -316,7 +318,7 @@ function EnvVar(props: {env: models.kubernetes.EnvVar}) {
     const secret = env.valueFrom?.secretKeyRef;
     const secretValue = secret ? (
         <>
-            <Tooltip content={'The value of this environment variable has been hidden for security reasons because it comes from a kubernetes secret.'} arrow={false}>
+            <Tooltip content={tr('The value of this environment variable has been hidden for security reasons because it comes from a kubernetes secret.')} arrow={false}>
                 <i className='fa fa-key' />
             </Tooltip>
             {secret.name}/{secret.key}
@@ -339,21 +341,21 @@ function WorkflowNodeContainer(props: {
     const container = {name: 'main', args: Array<string>(), source: '', ...props.container};
     const maybeQuote = (v: string) => (v.includes(' ') ? `'${v}'` : v);
     const attributes = [
-        {title: 'NAME', value: container.name || 'main'},
-        {title: 'IMAGE', value: container.image},
+        {title: tr('NAME'), value: container.name || 'main'},
+        {title: tr('IMAGE'), value: container.image},
         {
-            title: 'COMMAND',
+            title: tr('COMMAND'),
             value: <pre className='workflow-node-info__multi-line'>{(container.command || []).map(maybeQuote).join(' ')}</pre>
         },
         container.source
-            ? {title: 'SOURCE', value: <pre className='workflow-node-info__multi-line'>{container.source}</pre>}
+            ? {title: tr('SOURCE'), value: <pre className='workflow-node-info__multi-line'>{container.source}</pre>}
             : {
-                  title: 'ARGS',
+                  title: tr('ARGS'),
                   value: <pre className='workflow-node-info__multi-line'>{(container.args || []).map(maybeQuote).join(' ')}</pre>
               },
         hasEnv(container)
             ? {
-                  title: 'ENV',
+                  title: tr('ENV'),
                   value: (
                       <pre className='workflow-node-info__multi-line'>
                           {(container.env || []).map(e => (
@@ -362,14 +364,14 @@ function WorkflowNodeContainer(props: {
                       </pre>
                   )
               }
-            : {title: 'ENV', value: <pre className='workflow-node-info__multi-line' />}
+            : {title: tr('ENV'), value: <pre className='workflow-node-info__multi-line' />}
     ];
     return (
         <div className='white-box'>
             <div className='white-box__details'>{<AttributeRows attributes={attributes} />}</div>
             <div>
                 <Button outline={true} icon='bars' onClick={() => props.onShowContainerLogs && props.onShowContainerLogs(props.nodeId, container.name)}>
-                    LOGS
+                    {tr('LOGS')}
                 </Button>
             </div>
         </div>
@@ -384,7 +386,7 @@ function WorkflowNodeContainers(props: Props) {
         return (
             <div className='white-box'>
                 <div className='row'>
-                    <div className='columns small-12 text-center'>No data to display</div>
+                    <div className='columns small-12 text-center'>{tr('No data to display')}</div>
                 </div>
             </div>
         );
@@ -399,7 +401,7 @@ function WorkflowNodeContainers(props: Props) {
             <WorkflowNodeContainer nodeId={props.node.id} container={container} onShowContainerLogs={props.onShowContainerLogs} onShowEvents={props.onShowEvents} />
             {!selectedSidecar && (
                 <div>
-                    <p>SIDECARS:</p>
+                    <p>{tr('SIDECARS:')}</p>
                     {containers.map(sidecar => (
                         <div className='workflow-node-info__sidecar' key={sidecar.name} onClick={() => setSelectedSidecar(sidecar.name)}>
                             <span>{sidecar.name}</span> <i className='fa fa-angle-right' />
@@ -429,22 +431,22 @@ function WorkflowNodeArtifacts(props: {workflow: Workflow; node: NodeStatus; arc
         <div className='white-box'>
             {artifacts.length === 0 && (
                 <div className='row'>
-                    <div className='columns small-12 text-center'>No artifacts</div>
+                    <div className='columns small-12 text-center'>{tr('No artifacts')}</div>
                 </div>
             )}
             {artifacts.length > 0 && props.archived && (
                 <p>
-                    <i className='fa fa-exclamation-triangle' /> Artifacts for archived workflows may be overwritten by a more recent workflow with the same name.
+                    <i className='fa fa-exclamation-triangle' /> {tr('Artifacts for archived workflows may be overwritten by a more recent workflow with the same name.')}
                 </p>
             )}
             {artifacts.length > 0 && (
                 <div className='white-box__details'>
                     <div className='row header'>
-                        <div className='columns artifact-name'>Artifact Name</div>
-                        <div className='columns node-name'>Node Name</div>
-                        <div className='columns path'>Path</div>
+                        <div className='columns artifact-name'>{tr('Artifact Name')}</div>
+                        <div className='columns node-name'>{tr('Node Name')}</div>
+                        <div className='columns path'>{tr('Path')}</div>
                         <div className='columns created-at'>
-                            Created at <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
+                            {tr('Created at')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
                         </div>
                     </div>
 
@@ -484,7 +486,7 @@ export const WorkflowNodeInfo = (props: Props) => (
             selectedTabKey={props.selectedTabKey}
             tabs={[
                 {
-                    title: 'SUMMARY',
+                    title: tr('SUMMARY'),
                     key: 'summary',
                     content: (
                         <div>
@@ -496,12 +498,12 @@ export const WorkflowNodeInfo = (props: Props) => (
                 props.node.type !== 'Container'
                     ? [
                           {
-                              title: 'CONTAINERS',
+                              title: tr('CONTAINERS'),
                               key: 'containers',
                               content: <WorkflowNodeContainers {...props} />
                           },
                           {
-                              title: 'INPUTS/OUTPUTS',
+                              title: tr('INPUTS/OUTPUTS'),
                               key: 'inputs-outputs',
                               content: (
                                   <>

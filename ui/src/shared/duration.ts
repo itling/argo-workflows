@@ -1,3 +1,4 @@
+import {chinese} from '../i18n';
 import * as models from './models';
 
 /**
@@ -14,29 +15,29 @@ export function formatDuration(seconds: number, sigfigs = 2) {
     const figs = [];
 
     if (remainingSeconds > 86400) {
-        const days = Math.floor(remainingSeconds / 86400) + 'd';
+        const days = Math.floor(remainingSeconds / 86400) + (chinese ? '天' : 'd');
         figs.push(days);
         formattedDuration += days;
         remainingSeconds = remainingSeconds % 86400;
     }
 
     if (remainingSeconds > 3600) {
-        const hours = Math.floor(remainingSeconds / 3600) + 'h';
+        const hours = Math.floor(remainingSeconds / 3600) + (chinese ? '小时' : 'h');
         figs.push(hours);
         formattedDuration += hours;
         remainingSeconds = remainingSeconds % 3600;
     }
 
     if (remainingSeconds > 60) {
-        const minutes = Math.floor(remainingSeconds / 60) + 'm';
+        const minutes = Math.floor(remainingSeconds / 60) + (chinese ? '分' : 'm');
         figs.push(minutes);
         formattedDuration += minutes;
         remainingSeconds = remainingSeconds % 60;
     }
 
     if (remainingSeconds > 0 || Math.round(seconds) === 0) {
-        figs.push(remainingSeconds + 's');
-        formattedDuration += remainingSeconds + 's';
+        figs.push(remainingSeconds + (chinese ? '秒' : 's'));
+        formattedDuration += remainingSeconds + (chinese ? '秒' : 's');
     }
 
     if (sigfigs <= figs.length) {
@@ -74,8 +75,8 @@ export function ago(date: Date) {
     const secondsAgo = (new Date().getTime() - date.getTime()) / 1000;
     const duration = formatDuration(secondsAgo);
     if (secondsAgo < 0) {
-        return 'in ' + duration;
+        return chinese ? duration + '后' : 'in ' + duration;
     } else {
-        return duration + ' ago';
+        return duration + (chinese ? '前' : ' ago');
     }
 }

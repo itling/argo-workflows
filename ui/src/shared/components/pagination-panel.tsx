@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {Pagination, parseLimit} from '../pagination';
 import {WarningIcon} from './fa-icons';
 
@@ -7,7 +8,7 @@ export function PaginationPanel(props: {pagination: Pagination; onChange: (pagin
     return (
         <p style={{paddingBottom: '45px'}}>
             <button disabled={!props.pagination.offset} className='argo-button argo-button--base-o' onClick={() => props.onChange({limit: props.pagination.limit})}>
-                First page
+                {tr('First page')}
             </button>
             <button
                 disabled={!props.pagination.nextOffset}
@@ -17,13 +18,14 @@ export function PaginationPanel(props: {pagination: Pagination; onChange: (pagin
                         limit: props.pagination.limit,
                         offset: props.pagination.nextOffset
                     })
-                }>
-                Next page <i className='fa fa-chevron-right' />
+                }
+            >
+                {tr('Next page')} <i className='fa fa-chevron-right' />
             </button>
             {/* if pagination is used, and we're either not on the first page, or are on the first page and have more records than the page limit */}
             {props.pagination.limit > 0 && (props.pagination.offset || (!props.pagination.offset && props.numRecords >= props.pagination.limit)) ? (
                 <>
-                    <WarningIcon /> Workflows cannot be globally sorted when paginated
+                    <WarningIcon /> {tr('Workflows cannot be globally sorted when paginated')}
                 </>
             ) : (
                 <span />
@@ -45,14 +47,15 @@ export function PaginationPanel(props: {pagination: Pagination; onChange: (pagin
 
                         props.onChange(newValue);
                     }}
-                    value={props.pagination.limit || 0}>
+                    value={props.pagination.limit || 0}
+                >
                     {[5, 10, 20, 50, 100, 500, 0].map(limit => (
                         <option key={limit} value={limit}>
                             {limit === 0 ? 'all' : limit}
                         </option>
                     ))}
                 </select>{' '}
-                results per page
+                {tr('results per page')}
             </small>
         </p>
     );

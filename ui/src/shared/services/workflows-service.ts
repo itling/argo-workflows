@@ -1,6 +1,7 @@
 import {EMPTY, from, Observable, of} from 'rxjs';
 import {catchError, filter, map, mergeMap, switchMap} from 'rxjs/operators';
 
+import {tr} from '../../i18n';
 import {NameFilterKeys} from '../../workflows/components/workflow-filters/workflow-filters';
 import {uiUrl} from '../base';
 import * as models from '../models';
@@ -241,9 +242,9 @@ export const WorkflowsService = {
             switchMap(isArtifactLogs => {
                 if (!isArtifactLogs) {
                     if (!nodeId) {
-                        throw new Error('Should specify a node when we get archived logs');
+                        throw new Error(tr('Should specify a node when we get archived logs'));
                     }
-                    throw new Error('no artifact logs are available');
+                    throw new Error(tr('no artifact logs are available'));
                 }
 
                 return from(requests.get(this.getArtifactLogsPath(workflow, nodeId, container, archived)));

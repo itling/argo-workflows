@@ -2,6 +2,7 @@ import * as React from 'react';
 import {useEffect, useRef, useState} from 'react';
 import MonacoEditor from 'react-monaco-editor';
 
+import {tr} from '../../i18n';
 import {uiUrl} from '../base';
 import {useEditableObject} from '../use-editable-object';
 import {Button} from './button';
@@ -92,8 +93,9 @@ export function ObjectEditor<T>({type, value, text, lang, onChange, onLangChange
                                 editor.current.editor.setPosition({lineNumber, column: 0});
                                 editor.current.editor.focus();
                             }
-                        }}>
-                        {x}
+                        }}
+                    >
+                        {tr(x)}
                     </Button>
                 ))}
             </div>
@@ -132,9 +134,9 @@ export function ObjectEditor<T>({type, value, text, lang, onChange, onLangChange
             {onChange && (
                 <div>
                     <i className='fa fa-info-circle' />{' '}
-                    {lang === 'json' ? <>Full auto-completion enabled.</> : <>Basic completion for YAML. Switch to JSON for full auto-completion.</>}{' '}
+                    {lang === 'json' ? <>{tr('Full auto-completion enabled.')}</> : <>{tr('Basic completion for YAML. Switch to JSON for full auto-completion.')}</>}{' '}
                     <a href='https://argo-workflows.readthedocs.io/en/latest/ide-setup/' target='_blank' rel='noreferrer'>
-                        Learn how to get auto-completion in your IDE.
+                        {tr('Learn how to get auto-completion in your IDE.')}
                     </a>
                 </div>
             )}

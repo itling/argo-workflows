@@ -1,7 +1,10 @@
 import classNames from 'classnames';
+import zhCN from 'date-fns/locale/zh-CN';
 import * as React from 'react';
 import {useMemo} from 'react';
 import DatePicker from 'react-datepicker';
+
+import {chinese, tr} from '../../../i18n';
 
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -20,19 +23,19 @@ import './workflow-filters.scss';
 
 const NAME_FILTERS = [
     {
-        title: 'Name Contains',
+        title: tr('Name Contains'),
         id: 'Contains' as const
     },
     {
-        title: 'Name Prefix',
+        title: tr('Name Prefix'),
         id: 'Prefix' as const
     },
     {
-        title: 'Name Exact',
+        title: tr('Name Exact'),
         id: 'Exact' as const
     },
     {
-        title: 'Name Not Equals',
+        title: tr('Name Not Equals'),
         id: 'NotEquals' as const
     }
 ];
@@ -98,7 +101,7 @@ export function WorkflowFilters(props: WorkflowFilterProps) {
         <div className='wf-filters-container'>
             <div className='row'>
                 <div className='columns small-2 xlarge-12'>
-                    <p className='wf-filters-container__title'>Namespace</p>
+                    <p className='wf-filters-container__title'>{tr('Namespace')}</p>
                     <NamespaceFilter value={props.namespace} onChange={props.setNamespace} extraNamespaces={getUniqueNamespaces(props.workflows)} />
                 </div>
                 <div className='columns small-2 xlarge-12' data-testid='workflow-name-filter'>
@@ -106,12 +109,13 @@ export function WorkflowFilters(props: WorkflowFilterProps) {
                         isMenu
                         closeOnInsideClick
                         anchor={
-                            <div className={classNames('top-bar__filter')} title='Filter'>
+                            <div className={classNames('top-bar__filter')} title={tr('Filter')}>
                                 <p className='wf-filters-container__title'>
                                     {nameFilter.title} <i className='fa fa-angle-down' aria-hidden='true' />
                                 </p>
                             </div>
-                        }>
+                        }
+                    >
                         <ul id='top-bar__filter-list'>
                             {NAME_FILTERS.map((item, i) => (
                                 <li key={i} className={classNames('top-bar__filter-item', {title: true})} onClick={() => handleNameFilterChange(item)}>
@@ -123,11 +127,11 @@ export function WorkflowFilters(props: WorkflowFilterProps) {
                     <InputFilter value={props.nameValue} name='wfNameFilter' onChange={value => props.setNameValue(value)} filterSuggestions autoHighlight={false} />
                 </div>
                 <div className='columns small-2 xlarge-12'>
-                    <p className='wf-filters-container__title'>Labels</p>
+                    <p className='wf-filters-container__title'>{tr('Labels')}</p>
                     <TagsInput placeholder='' autocomplete={labelSuggestion} tags={props.labels} onChange={props.setLabels} />
                 </div>
                 <div className='columns small-2 xlarge-12'>
-                    <p className='wf-filters-container__title'>Workflow Template</p>
+                    <p className='wf-filters-container__title'>{tr('Workflow Template')}</p>
                     <DataLoaderDropdown
                         load={async () => {
                             const list = await services.workflowTemplate.list(props.namespace, []);
@@ -137,7 +141,7 @@ export function WorkflowFilters(props: WorkflowFilterProps) {
                     />
                 </div>
                 <div className='columns small-2 xlarge-12'>
-                    <p className='wf-filters-container__title'>Cron Workflow</p>
+                    <p className='wf-filters-container__title'>{tr('Cron Workflow')}</p>
                     <DataLoaderDropdown
                         load={async () => {
                             const list = await services.cronWorkflows.list(props.namespace);
@@ -147,32 +151,34 @@ export function WorkflowFilters(props: WorkflowFilterProps) {
                     />
                 </div>
                 <div className='columns small-4 xlarge-12'>
-                    <p className='wf-filters-container__title'>Phases</p>
+                    <p className='wf-filters-container__title'>{tr('Phases')}</p>
                     <CheckboxFilter selected={props.phases} onChange={props.setPhases} items={phaseItems} type='phase' />
                 </div>
                 <div className='columns small-5 xlarge-12'>
-                    <p className='wf-filters-container__title'>Created Since</p>
+                    <p className='wf-filters-container__title'>{tr('Created Since')}</p>
                     <div className='wf-filters-container__content'>
                         <DatePicker
                             selected={props.createdAfter}
                             onChange={props.setCreatedAfter}
-                            placeholderText='From'
-                            dateFormat='dd MMM yyyy'
-                            todayButton='Today'
+                            placeholderText={tr('From')}
+                            locale={chinese ? zhCN : undefined}
+                            dateFormat={chinese ? 'yyyy-MM-dd' : 'dd MMM yyyy'}
+                            todayButton={tr('Today')}
                             className='argo-field argo-textarea'
                         />
                         <a onClick={() => props.setCreatedAfter(undefined)}>
                             <i className='fa fa-times-circle' />
                         </a>
                     </div>
-                    <p className='wf-filters-container__title'>Finished Before</p>
+                    <p className='wf-filters-container__title'>{tr('Finished Before')}</p>
                     <div className='wf-filters-container__content'>
                         <DatePicker
                             selected={props.finishedBefore}
                             onChange={props.setFinishedBefore}
-                            placeholderText='To'
-                            dateFormat='dd MMM yyyy'
-                            todayButton='Today'
+                            placeholderText={tr('To')}
+                            locale={chinese ? zhCN : undefined}
+                            dateFormat={chinese ? 'yyyy-MM-dd' : 'dd MMM yyyy'}
+                            todayButton={tr('Today')}
                             className='argo-field argo-textarea'
                         />
                         <a onClick={() => props.setFinishedBefore(undefined)}>

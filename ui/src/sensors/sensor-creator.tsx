@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../i18n';
 import {Button} from '../shared/components/button';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {UploadButton} from '../shared/components/upload-button';
@@ -27,15 +28,16 @@ export function SensorCreator({namespace, onCreate}: {namespace: string; onCreat
                         } catch (err) {
                             setError(err);
                         }
-                    }}>
-                    Create
+                    }}
+                >
+                    {tr('Create')}
                 </Button>
             </div>
             <ErrorNotice error={error} />
             <SensorEditor sensor={sensor} serialization={serialization} lang={lang} onChange={setSensor} onLangChange={setLang} onError={setError} />
             <p>
                 <a href='https://github.com/argoproj/argo-events/tree/stable/examples/sensors' target='_blank' rel='noreferrer'>
-                    Example sensors <i className='fa fa-external-link-alt' />
+                    {tr('Example sensors')} <i className='fa fa-external-link-alt' />
                 </a>
             </p>
         </>

@@ -2,6 +2,7 @@ import * as React from 'react';
 import {useEffect, useRef, useState} from 'react';
 import {map} from 'rxjs/operators';
 
+import {tr} from '../../i18n';
 import {ErrorNotice} from '../../shared/components/error-notice';
 import {Notice} from '../../shared/components/notice';
 import {Timestamp, TimestampSwitch} from '../../shared/components/timestamp';
@@ -94,28 +95,28 @@ export function EventsPanel({namespace, name, kind}: {namespace: string; name: s
     return (
         <>
             <div style={{margin: 20}}>
-                <ToggleButton toggled={showAll} onToggle={() => setShowAll(!showAll)} title='Show all events in the namespace'>
-                    Show All
+                <ToggleButton toggled={showAll} onToggle={() => setShowAll(!showAll)} title={tr('Show all events in the namespace')}>
+                    {tr('Show All')}
                 </ToggleButton>
-                <ToggleButton toggled={hideNormal} onToggle={() => setHideNormal(!hideNormal)} title='Hide normal events'>
-                    Hide normal
+                <ToggleButton toggled={hideNormal} onToggle={() => setHideNormal(!hideNormal)} title={tr('Hide normal events')}>
+                    {tr('Hide normal')}
                 </ToggleButton>
             </div>
             <ErrorNotice error={error} />
             {!events || events.length === 0 ? (
                 <Notice>
-                    <i className='fa fa-spin fa-circle-notch' /> Waiting for events. Still waiting for data? Try changing the filters.
+                    <i className='fa fa-spin fa-circle-notch' /> {tr('Waiting for events. Still waiting for data? Try changing the filters.')}
                 </Notice>
             ) : (
                 <div ref={tableRef} className='argo-table-list'>
                     <div className='row argo-table-list__head'>
-                        <div className='columns small-1'>Type</div>
+                        <div className='columns small-1'>{tr('Type')}</div>
                         <div className='columns small-2'>
-                            Last Seen <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
+                            {tr('Last Seen')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
                         </div>
-                        <div className='columns small-2'>Reason</div>
-                        <div className='columns small-2'>Object</div>
-                        <div className='columns small-5'>Message</div>
+                        <div className='columns small-2'>{tr('Reason')}</div>
+                        <div className='columns small-2'>{tr('Object')}</div>
+                        <div className='columns small-5'>{tr('Message')}</div>
                     </div>
                     {events
                         .filter(e => e && e.lastTimestamp)

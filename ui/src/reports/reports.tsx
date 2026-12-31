@@ -1,6 +1,8 @@
 import {Page} from 'argo-ui/src/components/page/page';
 import {ChartOptions} from 'chart.js';
 
+import {tr} from '../i18n';
+
 import 'chartjs-plugin-annotation';
 
 import * as React from 'react';
@@ -83,13 +85,14 @@ export function Reports({match, location, history}: RouteComponentProps<any>) {
 
     return (
         <Page
-            title='Reports'
+            title={tr('Reports')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Reports', path: uiUrl('reports')},
+                    {title: tr('Reports'), path: uiUrl('reports')},
                     {title: namespace, path: uiUrl('reports/' + namespace)}
                 ]
-            }}>
+            }}
+        >
             <div className='row'>
                 <div className='columns small-12 xlarge-2'>
                     <ReportFilters namespace={namespace} labels={labels} onChange={onChange} />
@@ -97,19 +100,20 @@ export function Reports({match, location, history}: RouteComponentProps<any>) {
                 <div className='columns small-12 xlarge-10'>
                     <ErrorNotice error={error} />
                     {!charts ? (
-                        <ZeroState title='Workflow Report'>
+                        <ZeroState title={tr('Workflow Report')}>
                             <p>
-                                Use this page to find costly or time consuming workflows. You must label workflows you want to report on. If you use <b>workflow templates</b> or{' '}
-                                <b>cron workflows</b>, your workflows will be automatically labelled. You&apos;ll probably need to enable the{' '}
+                                {tr('Use this page to find costly or time consuming workflows. You must label workflows you want to report on. If you use')}{' '}
+                                <b>{tr('workflow templates')}</b> {tr('or')} <b>{tr('cron workflows')}</b>
+                                {tr(", your workflows will be automatically labelled. You'll probably need to enable the")}{' '}
                                 <a href='https://argo-workflows.readthedocs.io/en/latest/workflow-archive/' target='_blank' rel='noreferrer'>
-                                    workflow archive
+                                    {tr('workflow archive')}
                                 </a>{' '}
-                                to get long term data. Only the {limit} most recent workflows are shown.
+                                {tr('to get long term data. Only the')} {limit} {tr('most recent workflows are shown.')}
                             </p>
-                            <p>Select a namespace and at least one label to get a report.</p>
+                            <p>{tr('Select a namespace and at least one label to get a report.')}</p>
                             <p>
                                 <a href='https://argo-workflows.readthedocs.io/en/latest/cost-optimisation/' target='_blank' rel='noreferrer'>
-                                    Learn more about cost optimization
+                                    {tr('Learn more about cost optimization')}
                                 </a>
                             </p>
                         </ZeroState>
@@ -134,7 +138,7 @@ export function Reports({match, location, history}: RouteComponentProps<any>) {
                                 </div>
                             ))}
                             <Footnote>
-                                <InfoIcon /> {charts[0].data.labels.length} records.
+                                <InfoIcon /> {charts[0].data.labels.length} {tr('records.')}
                             </Footnote>
                         </>
                     )}

@@ -4,6 +4,7 @@ import * as React from 'react';
 import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router-dom';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {ExampleManifests} from '../shared/components/example-manifests';
@@ -31,7 +32,7 @@ import './workflow-template-list.scss';
 
 const learnMore = (
     <a href='https://argo-workflows.readthedocs.io/en/latest/workflow-templates/' target='_blank' rel='noreferrer'>
-        Learn more
+        {tr('Learn more')}
     </a>
 );
 
@@ -105,22 +106,23 @@ export function WorkflowTemplateList({match, location, history}: RouteComponentP
 
     return (
         <Page
-            title='Workflow Templates'
+            title={tr('Workflow Templates')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Workflow Templates', path: uiUrl('workflow-templates')},
+                    {title: tr('Workflow Templates'), path: uiUrl('workflow-templates')},
                     {title: namespace, path: uiUrl('workflow-templates/' + namespace)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Create New Workflow Template',
+                            title: tr('Create New Workflow Template'),
                             iconClassName: 'fa fa-plus',
                             action: () => setSidePanel(true)
                         }
                     ]
                 }
-            }}>
+            }}
+        >
             <div className='row'>
                 <div className='columns small-12 xlarge-2'>
                     <div>
@@ -143,10 +145,10 @@ export function WorkflowTemplateList({match, location, history}: RouteComponentP
                     {!templates ? (
                         <Loading />
                     ) : templates.length === 0 ? (
-                        <ZeroState title='No workflow templates'>
-                            <p>You can create new templates here or using the CLI.</p>
+                        <ZeroState title={tr('No workflow templates')}>
+                            <p>{tr('You can create new templates here or using the CLI.')}</p>
                             <p>
-                                <ExampleManifests />. {learnMore}.
+                                <ExampleManifests /> {learnMore}
                             </p>
                         </ZeroState>
                     ) : (
@@ -154,10 +156,10 @@ export function WorkflowTemplateList({match, location, history}: RouteComponentP
                             <div className='argo-table-list'>
                                 <div className='row argo-table-list__head'>
                                     <div className='columns small-1' />
-                                    <div className='columns small-5'>NAME</div>
-                                    <div className='columns small-3'>NAMESPACE</div>
+                                    <div className='columns small-5'>{tr('NAME')}</div>
+                                    <div className='columns small-3'>{tr('NAMESPACE')}</div>
                                     <div className='columns small-3'>
-                                        CREATED <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
+                                        {tr('CREATED')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
                                     </div>
                                 </div>
                                 {templates.map(t => {
@@ -165,7 +167,7 @@ export function WorkflowTemplateList({match, location, history}: RouteComponentP
                                 })}
                             </div>
                             <Footnote>
-                                <InfoIcon /> Workflow templates are reusable templates you can create new workflows from. <ExampleManifests />. {learnMore}.
+                                <InfoIcon /> {tr('Workflow templates are reusable templates you can create new workflows from.')} <ExampleManifests /> {learnMore}
                             </Footnote>
                             <PaginationPanel onChange={setPagination} pagination={pagination} numRecords={null} />
                         </>

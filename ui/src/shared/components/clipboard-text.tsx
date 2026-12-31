@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../../i18n';
 import {Tooltip} from './tooltip';
 
 export function ClipboardText({text}: {text: string}) {
@@ -14,7 +15,7 @@ export function ClipboardText({text}: {text: string}) {
         <>
             {text}
             &nbsp; &nbsp;
-            <Tooltip content={justClicked ? 'Copied!' : 'Copy to clipboard'}>
+            <Tooltip content={justClicked ? tr('Copied!') : tr('Copy to clipboard')}>
                 <a>
                     <i
                         className={'fa fa-clipboard'}

@@ -7,6 +7,7 @@ import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router';
 
 import {ID} from '../event-flow/id';
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {Loading} from '../shared/components/loading';
@@ -84,17 +85,17 @@ export function EventSourceDetails({history, location, match}: RouteComponentPro
 
     return (
         <Page
-            title='Event Source Details'
+            title={tr('Event Source Details')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Event Source', path: uiUrl('event-sources')},
+                    {title: tr('Event Source'), path: uiUrl('event-sources')},
                     {title: namespace, path: uiUrl('event-sources/' + namespace)},
                     {title: name, path: uiUrl('event-sources/' + namespace + '/' + name)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Update',
+                            title: tr('Update'),
                             iconClassName: 'fa fa-save',
                             disabled: !edited,
                             action: () =>
@@ -103,7 +104,7 @@ export function EventSourceDetails({history, location, match}: RouteComponentPro
                                     .then(resetEventSource)
                                     .then(() =>
                                         notifications.show({
-                                            content: 'Updated',
+                                            content: tr('Updated'),
                                             type: NotificationType.Success
                                         })
                                     )
@@ -111,11 +112,11 @@ export function EventSourceDetails({history, location, match}: RouteComponentPro
                                     .catch(setError)
                         },
                         {
-                            title: 'Delete',
+                            title: tr('Delete'),
                             iconClassName: 'fa fa-trash',
                             disabled: edited,
                             action: () => {
-                                popup.confirm('Confirm', 'Are you sure you want to delete this event source?\nThere is no undo.').then(yes => {
+                                popup.confirm(tr('Confirm'), tr('Are you sure you want to delete this event source? There is no undo.')).then(yes => {
                                     if (yes) {
                                         services.eventSource
                                             .delete(name, namespace)
@@ -127,7 +128,7 @@ export function EventSourceDetails({history, location, match}: RouteComponentPro
                             }
                         },
                         {
-                            title: 'Logs',
+                            title: tr('Logs'),
                             iconClassName: 'fa fa-bars',
                             disabled: false,
                             action: () => {
@@ -136,7 +137,8 @@ export function EventSourceDetails({history, location, match}: RouteComponentPro
                         }
                     ]
                 }
-            }}>
+            }}
+        >
             <>
                 <ErrorNotice error={error} />
                 {!eventSource ? (
@@ -167,12 +169,12 @@ export function EventSourceDetails({history, location, match}: RouteComponentPro
                             onTabSelected={setTab}
                             tabs={[
                                 {
-                                    title: 'LOGS',
+                                    title: tr('LOGS'),
                                     key: 'logs',
                                     content: <EventSourceLogsViewer namespace={namespace} selectedEvent={selected.key} eventSource={selected.value} onClick={setSelectedNode} />
                                 },
                                 {
-                                    title: 'EVENTS',
+                                    title: tr('EVENTS'),
                                     key: 'events',
                                     content: <EventsPanel kind='EventSources' namespace={selected.namespace} name={selected.name} />
                                 }

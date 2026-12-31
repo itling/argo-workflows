@@ -1,14 +1,16 @@
 import * as React from 'react';
 
+import {tr} from '../../i18n';
+
 export const ExampleManifests = () => (
     <>
-        You can find manifests{' '}
+        {tr('You can find manifests')}{' '}
         <a href='https://github.com/argoproj/argo-workflows/tree/main/examples' target='_blank' rel='noreferrer'>
-            in the examples
+            {tr('in the examples')}
         </a>{' '}
-        or templates in{' '}
+        {tr('or templates in')}{' '}
         <a href='https://argoproj-labs.github.io/argo-workflows-catalog/' target='_blank' rel='noreferrer'>
-            Workflow Template Catalog
+            {tr('Workflow Template Catalog')}
         </a>
     </>
 );

@@ -3,6 +3,7 @@ import {History} from 'history';
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../../i18n';
 import {Button} from '../../shared/components/button';
 import {ErrorNotice} from '../../shared/components/error-notice';
 import {ExampleManifests} from '../../shared/components/example-manifests';
@@ -73,20 +74,20 @@ export function WorkflowCreator({namespace, onCreate, history}: {namespace: stri
         <>
             {stage === 'choose-method' && (
                 <div className='white-box' style={{marginTop: 20}}>
-                    <h4>Submit new workflow</h4>
-                    <p>Either:</p>
+                    <h4>{tr('Submit new workflow')}</h4>
+                    <p>{tr('Either:')}</p>
                     <div style={{margin: 10, marginLeft: 20}}>
                         <Select
-                            placeholder='Select a workflow template...'
+                            placeholder={tr('Select a workflow template...')}
                             options={workflowTemplates && workflowTemplates.length > 0 ? workflowTemplates.map(tmpl => tmpl.metadata.name) : []}
                             value={workflowTemplate && workflowTemplate.metadata.name}
                             onChange={templateName => setWorkflowTemplate((workflowTemplates || []).find(template => template.metadata.name === templateName.title))}
                         />
                     </div>
-                    <p>Or:</p>
+                    <p>{tr('Or:')}</p>
                     <div style={{margin: 10, marginLeft: 20}}>
                         <a onClick={() => setStage('full-editor')}>
-                            Edit using full workflow options <i className='fa fa-caret-right' />
+                            {tr('Edit using full workflow options')} <i className='fa fa-caret-right' />
                         </a>
                     </div>
                 </div>
@@ -103,7 +104,7 @@ export function WorkflowCreator({namespace, onCreate, history}: {namespace: stri
                         history={history}
                     />
                     <a onClick={() => setStage('full-editor')}>
-                        Edit using full workflow options <i className='fa fa-caret-right' />
+                        {tr('Edit using full workflow options')} <i className='fa fa-caret-right' />
                     </a>
                 </>
             )}
@@ -120,8 +121,9 @@ export function WorkflowCreator({namespace, onCreate, history}: {namespace: stri
                                 } catch (err) {
                                     setError(err);
                                 }
-                            }}>
-                            Create
+                            }}
+                        >
+                            {tr('Create')}
                         </Button>
                     </div>
                     <ErrorNotice error={error} />

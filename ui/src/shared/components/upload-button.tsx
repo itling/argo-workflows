@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {parse} from './object-parser';
 
 export function UploadButton<T>(props: {onUpload: (value: T) => void; onError: (error: Error) => void}) {
@@ -15,7 +16,7 @@ export function UploadButton<T>(props: {onUpload: (value: T) => void; onError: (
     return (
         <label style={{marginBottom: 2, marginRight: 2}} className='argo-button argo-button--base-o' key='upload-file'>
             <input type='file' onChange={e => handleFiles(e.target.files)} style={{display: 'none'}} />
-            <i className='fa fa-upload' /> Upload file
+            <i className='fa fa-upload' /> {tr('Upload file')}
         </label>
     );
 }

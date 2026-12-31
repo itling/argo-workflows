@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../i18n';
 import {Button} from '../shared/components/button';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {ExampleManifests} from '../shared/components/example-manifests';
@@ -28,8 +29,9 @@ export function CronWorkflowCreator({onCreate, namespace}: {namespace: string; o
                         } catch (err) {
                             setError(err);
                         }
-                    }}>
-                    Create
+                    }}
+                >
+                    {tr('Create')}
                 </Button>
             </div>
             <ErrorNotice error={error} />

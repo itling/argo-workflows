@@ -7,6 +7,7 @@ import {RouteComponentProps} from 'react-router-dom';
 import {Observable} from 'rxjs';
 import {filter, map} from 'rxjs/operators';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {Button} from '../shared/components/button';
 import {ErrorNotice} from '../shared/components/error-notice';
@@ -221,10 +222,10 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
     const emptyGraph = graph.nodes.size === 0;
     return (
         <Page
-            title='Event Flow'
+            title={tr('Event Flow')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Event Flow', path: uiUrl('event-flow')},
+                    {title: tr('Event Flow'), path: uiUrl('event-flow')},
                     {title: namespace, path: uiUrl('event-flow/' + namespace)}
                 ],
                 actionMenu: {
@@ -232,30 +233,30 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
                         {
                             action: () => navigation.goto(uiUrl('event-sources/' + namespace + '?sidePanel=true')),
                             iconClassName: 'fa fa-bolt',
-                            title: 'Create event source'
+                            title: tr('Create event source')
                         },
                         {
                             action: () => navigation.goto(uiUrl('sensors/' + namespace + '?sidePanel=true')),
                             iconClassName: 'fa fa-satellite-dish',
-                            title: 'Create sensor'
+                            title: tr('Create sensor')
                         },
                         {
                             action: () => setShowFlow(!showFlow),
                             iconClassName: showFlow ? 'fa fa-toggle-on' : 'fa fa-toggle-off',
                             disabled: emptyGraph,
-                            title: 'Show event-flow'
+                            title: tr('Show event-flow')
                         },
                         {
                             action: () => setShowWorkflows(!showWorkflows),
                             iconClassName: showWorkflows ? 'fa fa-toggle-on' : 'fa fa-toggle-off',
                             disabled: emptyGraph,
-                            title: 'Show workflows'
+                            title: tr('Show workflows')
                         },
                         {
                             action: () => setExpanded(!expanded),
                             iconClassName: expanded ? 'fa fa-compress' : 'fa fa-expand',
                             disabled: emptyGraph,
-                            title: 'Collapse/expand hidden nodes'
+                            title: tr('Collapse/expand hidden nodes')
                         }
                     ]
                 },
@@ -267,14 +268,15 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
                         extraNamespaces={nsUtils.getUniqueNamespaces([...(eventSources || []), ...(sensors || []), ...(workflows || [])])}
                     />
                 ]
-            }}>
+            }}
+        >
             <ErrorNotice error={error} />
             {emptyGraph ? (
                 <ZeroState>
-                    <p>Argo Events allow you to trigger workflows, lambdas, and other actions when an event such as a webhooks, message, or a cron schedule occurs.</p>
+                    <p>{tr('Argo Events allow you to trigger workflows, lambdas, and other actions when an event such as a webhooks, message, or a cron schedule occurs.')}</p>
                     <p>
                         <a href='https://argoproj.github.io/argo-events/' target='_blank' rel='noreferrer'>
-                            Learn more
+                            {tr('Learn more')}
                         </a>
                     </p>
                 </ZeroState>
@@ -284,9 +286,9 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
                         storageScope='events'
                         classNames='events'
                         graph={graph}
-                        nodeGenresTitle={'Type'}
+                        nodeGenresTitle={tr('Type')}
                         nodeGenres={genres}
-                        nodeClassNamesTitle={'Status'}
+                        nodeClassNamesTitle={tr('Status')}
                         nodeClassNames={{'': true, 'Pending': true, 'Ready': true, 'Running': true, 'Failed': true, 'Succeeded': true, 'Error': true}}
                         iconShapes={{workflow: 'circle', collapsed: 'circle', conditions: 'circle'}}
                         horizontal={true}
@@ -305,16 +307,20 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
                     {showFlow && (
                         <div className='argo-container'>
                             <Footnote>
-                                <InfoIcon /> Event-flow is proxy for events. It is based on the pod logs of the event sources and sensors, so should be treated only as indicative
-                                of activity.
+                                <InfoIcon />{' '}
+                                {tr(
+                                    'Event-flow is proxy for events. It is based on the pod logs of the event sources and sensors, so should be treated only as indicative of activity.'
+                                )}
                             </Footnote>
                         </div>
                     )}
                     {showWorkflows && (
                         <div className='argo-container'>
                             <Footnote>
-                                <InfoIcon /> Up to {workflowsLimit} workflows across all triggers are loaded initially, plus any created while this page is open. Triggers that have
-                                not run recently may show no workflows.
+                                <InfoIcon /> {tr('Up to')} {workflowsLimit}{' '}
+                                {tr(
+                                    'workflows across all triggers are loaded initially, plus any created while this page is open. Triggers that have not run recently may show no workflows.'
+                                )}
                             </Footnote>
                         </div>
                     )}
@@ -329,8 +335,9 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
                         <h5>{selected.key}</h5>
                         <Button
                             outline={true}
-                            onClick={() => navigation.goto(uiUrl(`${selected.kind === 'EventSource' ? 'event-sources' : 'sensors'}/${selected.namespace}/${selected.name}`))}>
-                            Open/edit
+                            onClick={() => navigation.goto(uiUrl(`${selected.kind === 'EventSource' ? 'event-sources' : 'sensors'}/${selected.namespace}/${selected.name}`))}
+                        >
+                            {tr('Open/edit')}
                         </Button>
                         <Tabs
                             navTransparent={true}
@@ -338,12 +345,12 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
                             onTabSelected={setTab}
                             tabs={[
                                 {
-                                    title: 'SUMMARY',
+                                    title: tr('SUMMARY'),
                                     key: 'summary',
                                     content: <SerializingObjectEditor type={'io.argoproj.workflow.v1alpha1.' + selected.kind} value={selected.value} />
                                 },
                                 {
-                                    title: 'LOGS',
+                                    title: tr('LOGS'),
                                     key: 'logs',
                                     content: (
                                         <>
@@ -372,7 +379,7 @@ export function EventFlowPage({history, location, match}: RouteComponentProps<an
                                     )
                                 },
                                 {
-                                    title: 'EVENTS',
+                                    title: tr('EVENTS'),
                                     key: 'events',
                                     content: <EventsPanel kind={selected.kind} namespace={selected.namespace} name={selected.name} />
                                 }

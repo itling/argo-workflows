@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {artifactKey, artifactURN} from '../../../shared/artifacts';
 import ErrorBoundary from '../../../shared/components/error-boundary';
 import {ErrorNotice} from '../../../shared/components/error-notice';
@@ -66,9 +67,11 @@ export function ArtifactPanel({
             <FirstTimeUserPanel
                 id='ArtifactPanel'
                 explanation={
-                    'This panel shows your workflow artifacts. This will work for any artifact that the argo-server can access. ' +
-                    'That typically means you used access/key to connect to the repository, rather than annotations like eks.amazonaws.com/role-arn.'
-                }>
+                    tr('This panel shows your workflow artifacts. This will work for any artifact that the argo-server can access.') +
+                    ' ' +
+                    tr('That typically means you used access/key to connect to the repository, rather than annotations like eks.amazonaws.com/role-arn.')
+                }
+            >
                 <ErrorBoundary>
                     <div className='white-box'>
                         <h3>
@@ -79,7 +82,7 @@ export function ArtifactPanel({
                         </p>
                         {error && <ErrorNotice error={error} />}
                         {artifact.deleted ? (
-                            <p>Artifact has been deleted.</p>
+                            <p>{tr('Artifact has been deleted.')}</p>
                         ) : show ? (
                             <ViewBox>
                                 {object ? (
@@ -102,19 +105,24 @@ export function ArtifactPanel({
                                 )}
                             </ViewBox>
                         ) : tgz ? (
-                            <p>Artifact cannot be shown because it is a tgz.</p>
+                            <p>{tr('Artifact cannot be shown because it is a tgz.')}</p>
                         ) : (
                             <p>
-                                Unknown extension &quot;{ext}&quot;, <a onClick={() => setShow(true)}>show anyway</a>.
+                                {tr('Unknown extension "')}
+                                {ext}
+                                {tr('",')} <a onClick={() => setShow(true)}>{tr('show anyway')}</a>.
                             </p>
                         )}
                         {artifactGCStrategy !== '' && artifactGCStrategy !== 'Never' && !artifact.deleted && (
-                            <p>Artifact will be automatically deleted shortly after the workflow {artifactGCStrategy === 'OnWorkflowCompletion' ? 'completes' : 'is deleted'}.</p>
+                            <p>
+                                {tr('Artifact will be automatically deleted shortly after the workflow')}{' '}
+                                {artifactGCStrategy === 'OnWorkflowCompletion' ? tr('completes') : tr('is deleted')}.
+                            </p>
                         )}
                         {!artifact.deleted && (
                             <p style={{marginTop: 10}}>
                                 <LinkButton to={downloadUrl}>
-                                    <i className='fa fa-download' /> {filename || 'Download'}
+                                    <i className='fa fa-download' /> {filename || tr('Download')}
                                 </LinkButton>
                             </p>
                         )}

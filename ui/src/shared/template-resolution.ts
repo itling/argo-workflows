@@ -1,3 +1,4 @@
+import {tr} from '../i18n';
 import * as models from './models';
 import {execSpec, ResourceScope, WorkflowStep} from './models';
 
@@ -20,7 +21,7 @@ export function getResolvedTemplates(workflow: models.Workflow, node: models.Nod
         }
         if (!tmpl) {
             const name = templRef.StoredTemplateName || tmpTemplate.template;
-            console.error(`StoredTemplate ${name} not found`);
+            console.error(tr('StoredTemplate {} not found', name));
             return undefined;
         }
         referencedTemplates.push(tmpl);
@@ -29,7 +30,7 @@ export function getResolvedTemplates(workflow: models.Workflow, node: models.Nod
         }
         tmpTemplate = tmpl;
         if (i === maxDepth) {
-            console.error(`Template reference too deep`);
+            console.error(tr('Template reference too deep'));
             return undefined;
         }
     }

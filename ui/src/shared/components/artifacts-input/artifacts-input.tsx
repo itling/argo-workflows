@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useRef, useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {uiUrl} from '../../base';
 
 import './artifacts-input.scss';
@@ -66,15 +67,15 @@ export function ArtifactsInput({namespace, workflowTemplateName, artifactName, o
                             }
                             resolve(response);
                         } catch (e) {
-                            reject(new Error('Failed to parse response'));
+                            reject(new Error(tr('Failed to parse response')));
                         }
                     } else {
-                        reject(new Error(`Upload failed: ${xhr.statusText}`));
+                        reject(new Error(tr('Upload failed: {}', xhr.statusText)));
                     }
                 };
 
                 xhr.onerror = () => {
-                    reject(new Error('Network error'));
+                    reject(new Error(tr('Network error')));
                 };
 
                 xhr.open('POST', uiUrl(`upload-artifacts/${encodeURIComponent(namespace)}/${encodeURIComponent(workflowTemplateName)}/${encodeURIComponent(artifactName)}`));
@@ -82,7 +83,7 @@ export function ArtifactsInput({namespace, workflowTemplateName, artifactName, o
             });
         } catch (error) {
             setStatus('error');
-            const errorMsg = error instanceof Error ? error.message : 'Unknown error';
+            const errorMsg = error instanceof Error ? error.message : tr('Unknown error');
             setErrorMessage(errorMsg);
             if (onError) {
                 onError(error instanceof Error ? error : new Error(errorMsg));
@@ -140,9 +141,10 @@ export function ArtifactsInput({namespace, workflowTemplateName, artifactName, o
                     onClick={handleFileSelect}
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
-                    onDrop={handleDrop}>
+                    onDrop={handleDrop}
+                >
                     <i className='fa fa-upload' />
-                    <span>Click to select a file or drag and drop</span>
+                    <span>{tr('Click to select a file or drag and drop')}</span>
                 </div>
             )}
 
@@ -161,9 +163,11 @@ export function ArtifactsInput({namespace, workflowTemplateName, artifactName, o
             {status === 'success' && (
                 <div className='artifacts-input__success'>
                     <i className='fa fa-check-circle' />
-                    <span>{fileName} uploaded successfully</span>
+                    <span>
+                        {fileName} {tr('uploaded successfully')}
+                    </span>
                     <button className='argo-button argo-button--base-o' onClick={handleReset}>
-                        Upload Another
+                        {tr('Upload Another')}
                     </button>
                 </div>
             )}
@@ -173,7 +177,7 @@ export function ArtifactsInput({namespace, workflowTemplateName, artifactName, o
                     <i className='fa fa-exclamation-circle' />
                     <span>{errorMessage}</span>
                     <button className='argo-button argo-button--base-o' onClick={handleReset}>
-                        Try Again
+                        {tr('Try Again')}
                     </button>
                 </div>
             )}

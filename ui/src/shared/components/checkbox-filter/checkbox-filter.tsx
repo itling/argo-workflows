@@ -1,6 +1,8 @@
 import {Checkbox} from 'argo-ui/src/components/checkbox';
 import * as React from 'react';
 
+import {tr} from '../../../i18n';
+
 import './checkbox-filter.scss';
 
 interface Props {
@@ -35,8 +37,8 @@ export function CheckboxFilter(props: Props) {
                                         props.onChange(newSelected);
                                     }}
                                 />{' '}
-                                <label title={item.name} htmlFor={`filter-${props.type}-${item.name}`}>
-                                    {item.name}
+                                <label title={tr(item.name)} htmlFor={`filter-${props.type}-${item.name}`}>
+                                    {tr(item.name)}
                                 </label>
                             </div>
                         </div>

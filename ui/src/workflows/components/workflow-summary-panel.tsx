@@ -1,6 +1,7 @@
 import {Ticker} from 'argo-ui/src/components/ticker';
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {uiUrl} from '../../shared/base';
 import {DurationPanel} from '../../shared/components/duration-panel';
 import {Phase} from '../../shared/components/phase';
@@ -19,13 +20,13 @@ export const WorkflowSummaryPanel = (props: {workflow: Workflow}) => (
     <Ticker disabled={props.workflow && props.workflow.status.phase !== NODE_PHASE.RUNNING}>
         {() => {
             const attributes: {title: string; value: any}[] = [
-                {title: 'Status', value: <Phase value={props.workflow.status.phase} />},
-                {title: 'Message', value: props.workflow.status.message},
-                {title: 'Name', value: props.workflow.metadata.name},
-                {title: 'Namespace', value: props.workflow.metadata.namespace},
-                {title: 'From', value: <WorkflowFrom namespace={props.workflow.metadata.namespace} labels={props.workflow.metadata.labels} />},
+                {title: tr('Status'), value: <Phase value={props.workflow.status.phase} />},
+                {title: tr('Message'), value: props.workflow.status.message},
+                {title: tr('Name'), value: props.workflow.metadata.name},
+                {title: tr('Namespace'), value: props.workflow.metadata.namespace},
+                {title: tr('From'), value: <WorkflowFrom namespace={props.workflow.metadata.namespace} labels={props.workflow.metadata.labels} />},
                 {
-                    title: 'Labels',
+                    title: tr('Labels'),
                     value: (
                         <Consumer>
                             {ctx => (
@@ -37,10 +38,10 @@ export const WorkflowSummaryPanel = (props: {workflow: Workflow}) => (
                         </Consumer>
                     )
                 },
-                {title: 'Started', value: <Timestamp date={props.workflow.status.startedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_SUMMARY_PANEL_START} />},
-                {title: 'Finished ', value: <Timestamp date={props.workflow.status.finishedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_SUMMARY_PANEL_END} />},
+                {title: tr('Started'), value: <Timestamp date={props.workflow.status.startedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_SUMMARY_PANEL_START} />},
+                {title: tr('Finished') + ' ', value: <Timestamp date={props.workflow.status.finishedAt} timestampKey={TIMESTAMP_KEYS.WORKFLOW_SUMMARY_PANEL_END} />},
                 {
-                    title: 'Duration',
+                    title: tr('Duration'),
                     value: (
                         <DurationPanel
                             phase={props.workflow.status.phase}
@@ -49,12 +50,12 @@ export const WorkflowSummaryPanel = (props: {workflow: Workflow}) => (
                         />
                     )
                 },
-                {title: 'Progress', value: props.workflow.status.progress || '-'}
+                {title: tr('Progress'), value: props.workflow.status.progress || '-'}
             ];
             const creator = props.workflow.metadata.labels[labels.creator];
             if (creator) {
                 attributes.push({
-                    title: 'Creator',
+                    title: tr('Creator'),
                     value: (
                         <Consumer>
                             {ctx => (
@@ -69,13 +70,13 @@ export const WorkflowSummaryPanel = (props: {workflow: Workflow}) => (
             }
             if (props.workflow.status.resourcesDuration) {
                 attributes.push({
-                    title: 'Resources Duration',
+                    title: tr('Resources Duration'),
                     value: <ResourcesDuration resourcesDuration={props.workflow.status.resourcesDuration} />
                 });
             }
             if (props.workflow.status.conditions) {
                 attributes.push({
-                    title: 'Conditions',
+                    title: tr('Conditions'),
                     value: <ConditionsPanel conditions={props.workflow.status.conditions} />
                 });
             }

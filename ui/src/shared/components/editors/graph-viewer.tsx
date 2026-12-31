@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {genres} from '../../../workflows/components/workflow-dag/genres';
 import {WorkflowDagRenderOptions} from '../../../workflows/components/workflow-dag/workflow-dag';
 import {WorkflowDagRenderOptionsPanel} from '../../../workflows/components/workflow-dag/workflow-dag-render-options-panel';
@@ -49,11 +50,11 @@ export function GraphViewer({workflowDefinition}: {workflowDefinition: Workflow 
                 <GraphPanel
                     storageScope='graph-viewer'
                     graph={populateGraphFromWorkflow(workflow)}
-                    nodeGenresTitle={'Node Type'}
+                    nodeGenresTitle={tr('Node Type')}
                     nodeGenres={genres}
-                    nodeClassNamesTitle={'Node Phase'}
+                    nodeClassNamesTitle={tr('Node Phase')}
                     nodeClassNames={{Skipped: true}}
-                    nodeTagsTitle={'Template'}
+                    nodeTagsTitle={tr('Template')}
                     nodeTags={{[workflow.metadata.name || workflow.metadata.generateName]: true}}
                     nodeSize={64}
                     defaultIconShape='circle'
@@ -104,7 +105,7 @@ export function populateGraphFromWorkflow(workflow: Workflow | WorkflowTemplate 
         const template = templateMap.get(templateName);
 
         if (!template) {
-            console.error(`Template "${templateName}" not found.`);
+            console.error(tr('Template "{}" not found.', templateName));
             return;
         }
         if (template.dag) {

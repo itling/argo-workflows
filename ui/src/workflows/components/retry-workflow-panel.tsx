@@ -1,6 +1,7 @@
 import {Checkbox} from 'argo-ui/src/components/checkbox';
 import React, {useContext, useState} from 'react';
 
+import {tr} from '../../i18n';
 import {uiUrl} from '../../shared/base';
 import {ErrorNotice} from '../../shared/components/error-notice';
 import {getValueFromParameter, ParametersInput} from '../../shared/components/parameters-input';
@@ -48,7 +49,7 @@ export function RetryWorkflowPanel(props: Props) {
 
     return (
         <>
-            <h4>Retry Workflow</h4>
+            <h4>{tr('Retry Workflow')}</h4>
             <h5>
                 {props.workflow.metadata.namespace}/{props.workflow.metadata.name}
             </h5>
@@ -57,7 +58,7 @@ export function RetryWorkflowPanel(props: Props) {
             <div className='white-box'>
                 {/* Override Parameters */}
                 <div key='override-parameters' style={{marginBottom: 25}}>
-                    <label>Override Parameters</label>
+                    <label>{tr('Override Parameters')}</label>
                     <div className='columns small-9'>
                         <Checkbox checked={overrideParameters} onChange={setOverrideParameters} />
                     </div>
@@ -65,13 +66,13 @@ export function RetryWorkflowPanel(props: Props) {
 
                 {overrideParameters && (
                     <div key='parameters' style={{marginBottom: 25}}>
-                        <label>Parameters</label>
+                        <label>{tr('Parameters')}</label>
                         {workflowParameters.length > 0 ? (
                             <ParametersInput parameters={workflowParameters} onChange={setWorkflowParameters} />
                         ) : (
                             <>
                                 <br />
-                                <label>No parameters</label>
+                                <label>{tr('No parameters')}</label>
                             </>
                         )}
                     </div>
@@ -79,7 +80,7 @@ export function RetryWorkflowPanel(props: Props) {
 
                 {/* Restart Successful */}
                 <div key='restart-successful' style={{marginBottom: 25}}>
-                    <label>Restart Successful</label>
+                    <label>{tr('Restart Successful')}</label>
                     <div className='columns small-9'>
                         <Checkbox checked={restartSuccessful} onChange={setRestartSuccessful} />
                     </div>
@@ -88,9 +89,9 @@ export function RetryWorkflowPanel(props: Props) {
                 {restartSuccessful && (
                     <div key='node-field-selector' style={{marginBottom: 25}}>
                         <label>
-                            Node Field Selector to restart nodes.{' '}
+                            {tr('Node Field Selector to restart nodes.')}{' '}
                             <a href='https://argo-workflows.readthedocs.io/en/latest/node-field-selector/' target='_blank' rel='noreferrer'>
-                                See document
+                                {tr('See document')}
                             </a>
                             .
                         </label>
@@ -104,7 +105,7 @@ export function RetryWorkflowPanel(props: Props) {
                 {/* Retry button */}
                 <div key='retry'>
                     <button onClick={submit} className='argo-button argo-button--base' disabled={isSubmitting}>
-                        <i className='fa fa-plus' /> {isSubmitting ? 'Loading...' : 'Retry'}
+                        <i className='fa fa-plus' /> {isSubmitting ? tr('Loading...') : tr('Retry')}
                     </button>
                 </div>
             </div>

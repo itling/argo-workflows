@@ -1,6 +1,7 @@
 import {Tabs} from 'argo-ui/src/components/tabs/tabs';
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {GraphViewer} from '../shared/components/editors/graph-viewer';
 import {LabelsAndAnnotationsEditor} from '../shared/components/editors/labels-and-annotations-editor';
 import {MetadataEditor} from '../shared/components/editors/metadata-editor';
@@ -37,7 +38,7 @@ export function WorkflowTemplateEditor({
             tabs={[
                 {
                     key: 'manifest',
-                    title: 'Manifest',
+                    title: tr('Manifest'),
                     content: (
                         <ObjectEditor
                             type='io.argoproj.workflow.v1alpha1.WorkflowTemplate'
@@ -51,17 +52,17 @@ export function WorkflowTemplateEditor({
                 },
                 {
                     key: 'spec',
-                    title: 'Spec',
+                    title: tr('Spec'),
                     content: <WorkflowParametersEditor value={template.spec} onChange={spec => onChange({...template, spec})} onError={onError} />
                 },
                 {
                     key: 'metadata',
-                    title: 'MetaData',
+                    title: tr('MetaData'),
                     content: <MetadataEditor value={template.metadata} onChange={metadata => onChange({...template, metadata})} />
                 },
                 {
                     key: 'workflow-metadata',
-                    title: 'Workflow MetaData',
+                    title: tr('Workflow MetaData'),
                     content: (
                         <LabelsAndAnnotationsEditor
                             value={template.spec.workflowMetadata}
@@ -71,7 +72,7 @@ export function WorkflowTemplateEditor({
                 },
                 {
                     key: 'graph',
-                    title: 'Graph',
+                    title: tr('Graph'),
                     content: <GraphViewer workflowDefinition={template} />
                 }
             ]}

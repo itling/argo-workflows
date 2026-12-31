@@ -4,6 +4,7 @@ import {useContext, useEffect, useState} from 'react';
 import {Observable} from 'rxjs';
 import {map, publishReplay, refCount} from 'rxjs/operators';
 
+import {tr} from '../../../i18n';
 import {Button} from '../../../shared/components/button';
 import {ErrorNotice} from '../../../shared/components/error-notice';
 import {InfoIcon, WarningIcon} from '../../../shared/components/fa-icons';
@@ -156,7 +157,7 @@ export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, con
 
     // map pod names to corresponding node IDs
     const podNamesToNodeIDs = new Map<string, string>();
-    const podNames = [{value: '', label: 'All'}].concat(
+    const podNames = [{value: '', label: tr('All')}].concat(
         Object.values(workflow.status.nodes || {})
             .filter(x => x.type === 'Pod')
             .map(targetNode => {
@@ -218,7 +219,7 @@ export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, con
 
     async function popupJsonFieldSelector() {
         const fields = {...selectedJsonFields};
-        const updated = await popup.confirm('Select Json Fields', () => (
+        const updated = await popup.confirm(tr('Select Json Fields'), () => (
             <JsonLogsFieldSelector
                 fields={selectedJsonFields}
                 onChange={values => {
@@ -234,10 +235,10 @@ export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, con
 
     return (
         <div className='workflow-logs-viewer'>
-            <h3>Logs</h3>
+            <h3>{tr('Logs')}</h3>
             {archived && (
                 <p>
-                    <i className='fa fa-exclamation-triangle' /> Logs for archived workflows may be overwritten by a more recent workflow with the same name.
+                    <i className='fa fa-exclamation-triangle' /> {tr('Logs for archived workflows may be overwritten by a more recent workflow with the same name.')}
                 </p>
             )}
             <div style={{marginBottom: 10}}>
@@ -271,11 +272,12 @@ export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, con
                     )}
                 />
                 <Button onClick={popupJsonFieldSelector} icon={'exchange-alt'}>
-                    Log Fields
+                    {tr('Log Fields')}
                 </Button>
                 <span className='fa-pull-right'>
                     <div className='log-menu'>
-                        <i className='fa fa-filter' /> <input type='search' defaultValue={grep} onChange={v => setDebouncedGrep(v.target.value)} placeholder='Filter (regexp)...' />
+                        <i className='fa fa-filter' />{' '}
+                        <input type='search' defaultValue={grep} onChange={v => setDebouncedGrep(v.target.value)} placeholder={tr('Filter (regexp)...')} />
                         <i className='fa fa-globe' />{' '}
                         <Autocomplete
                             items={filteredTimezones}
@@ -290,7 +292,7 @@ export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, con
             <ErrorNotice error={error} />
             {!loaded ? (
                 <p className='white-box'>
-                    <i className='fa fa-circle-notch fa-spin' /> Waiting for data...
+                    <i className='fa fa-circle-notch fa-spin' /> {tr('Waiting for data...')}
                 </p>
             ) : (
                 <FullHeightLogsViewer
@@ -304,35 +306,35 @@ export function WorkflowLogsViewer({workflow, initialNodeId, initialPodName, con
             <p>
                 {selectedContainer === 'init' && (
                     <>
-                        <InfoIcon /> Init containers logs are useful when debugging input artifact problems.
+                        <InfoIcon /> {tr('Init containers logs are useful when debugging input artifact problems.')}
                     </>
                 )}
                 {selectedContainer === 'wait' && (
                     <>
                         {' '}
-                        <InfoIcon /> Wait containers logs are useful when debugging output artifact problems.
+                        <InfoIcon /> {tr('Wait containers logs are useful when debugging output artifact problems.')}
                     </>
                 )}
                 {podName && podNamesToNodeIDs.get(podName) && (
                     <>
-                        Still waiting for data or an error? Try getting{' '}
+                        {tr('Still waiting for data or an error? Try getting')}{' '}
                         <a href={services.workflows.getArtifactLogsPath(workflow, podNamesToNodeIDs.get(podName), selectedContainer, archived)} target='_blank' rel='noreferrer'>
-                            logs from the artifacts
+                            {tr('logs from the artifacts')}
                         </a>
                         .
                     </>
                 )}
                 {execSpec(workflow).podGC && (
                     <>
-                        <WarningIcon /> Your pod GC settings will delete pods{' '}
-                        {execSpec(workflow).podGC.deleteDelayDuration ? `after ${execSpec(workflow).podGC.deleteDelayDuration}` : 'immediately'} on completion.
+                        <WarningIcon /> {tr('Your pod GC settings will delete pods')}{' '}
+                        {execSpec(workflow).podGC.deleteDelayDuration ? tr('after {}', execSpec(workflow).podGC.deleteDelayDuration) : tr('immediately')} {tr('on completion.')}
                     </>
                 )}{' '}
-                Logs may not appear for pods that are deleted unless you have{' '}
+                {tr('Logs may not appear for pods that are deleted unless you have')}{' '}
                 <a href='https://argo-workflows.readthedocs.io/en/latest/configure-archive-logs' target='_blank' rel='noreferrer'>
-                    archive logs
+                    {tr('archive logs')}
                 </a>{' '}
-                enabled.{' '}
+                {tr('enabled.')}{' '}
                 {podName ? (
                     <Links
                         object={{

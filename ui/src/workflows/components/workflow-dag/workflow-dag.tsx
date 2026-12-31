@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../../i18n';
 import {nodeArtifacts} from '../../../shared/artifacts';
 import {GraphPanel} from '../../../shared/components/graph/graph-panel';
 import {Graph} from '../../../shared/components/graph/types';
@@ -75,11 +76,11 @@ export class WorkflowDag extends React.Component<WorkflowDagProps, WorkflowDagRe
             <GraphPanel
                 storageScope='workflow-dag'
                 graph={this.graph}
-                nodeGenresTitle={'Node Type'}
+                nodeGenresTitle={tr('Node Type')}
                 nodeGenres={genres}
-                nodeClassNamesTitle={'Node Phase'}
+                nodeClassNamesTitle={tr('Node Phase')}
                 nodeClassNames={classNames}
-                nodeTagsTitle={'Template'}
+                nodeTagsTitle={tr('Template')}
                 nodeTags={tags}
                 nodeSize={this.props.nodeSize || 32}
                 defaultIconShape='circle'

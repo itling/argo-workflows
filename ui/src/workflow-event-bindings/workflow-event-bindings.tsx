@@ -4,6 +4,7 @@ import * as React from 'react';
 import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router-dom';
 
+import {tr} from '../i18n';
 import {absoluteUrl, uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {InfoIcon} from '../shared/components/fa-icons';
@@ -25,13 +26,14 @@ import {ID} from './id';
 
 const introductionText = (
     <>
-        Workflow event bindings allow you to trigger workflows when a webhook event is received. For example, start a build on a Git commit, or start a machine learning pipeline
-        from a remote system.
+        {tr(
+            'Workflow event bindings allow you to trigger workflows when a webhook event is received. For example, start a build on a Git commit, or start a machine learning pipeline from a remote system.'
+        )}
     </>
 );
 const learnMore = (
     <a href={'https://argo-workflows.readthedocs.io/en/latest/events/'} target='_blank' rel='noreferrer'>
-        Learn more
+        {tr('Learn more')}
     </a>
 );
 
@@ -99,14 +101,15 @@ export function WorkflowEventBindings({match, location, history}: RouteComponent
 
     return (
         <Page
-            title='Workflow Event Bindings'
+            title={tr('Workflow Event Bindings')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Workflow Event Bindings', path: uiUrl('workflow-event-bindings')},
+                    {title: tr('Workflow Event Bindings'), path: uiUrl('workflow-event-bindings')},
                     {title: namespace, path: uiUrl('workflow-event-bindings/' + namespace)}
                 ],
                 tools: [<NamespaceFilter key='namespace-filter' value={namespace} onChange={setNamespace} extraNamespaces={nsUtils.getUniqueNamespaces(workflowEventBindings)} />]
-            }}>
+            }}
+        >
             <ErrorNotice error={error} />
             {!workflowEventBindings ? (
                 <Loading />
@@ -114,7 +117,8 @@ export function WorkflowEventBindings({match, location, history}: RouteComponent
                 <ZeroState>
                     <p>{introductionText}</p>
                     <p>
-                        Once you&apos;ve created a workflow event binding, you can test it from the CLI using <code>curl</code>, for example:
+                        {tr("Once you've created a workflow event binding, you can test it from the CLI using")} <code>curl</code>
+                        {tr(', for example:')}
                     </p>
                     <p>
                         <code>
@@ -123,11 +127,11 @@ export function WorkflowEventBindings({match, location, history}: RouteComponent
                         </code>
                     </p>
                     <p>
-                        You can also experiment with viewing the{' '}
+                        {tr('You can also experiment with viewing the')}{' '}
                         <a href='https://argo-workflows.readthedocs.io/en/latest/swagger/' target='_blank' rel='noreferrer'>
-                            graphical interface to the API
+                            {tr('graphical interface to the API')}
                         </a>{' '}
-                        - look for &quot;EventService&quot;.
+                        {tr('- look for "EventService".')}
                     </p>
                     <p>{learnMore}</p>
                 </ZeroState>
@@ -136,7 +140,7 @@ export function WorkflowEventBindings({match, location, history}: RouteComponent
                     <GraphPanel
                         storageScope='workflow-event-bindings'
                         graph={g}
-                        nodeGenresTitle={'Type'}
+                        nodeGenresTitle={tr('Type')}
                         nodeGenres={{'event': true, 'template': true, 'cluster-template': true}}
                         horizontal={true}
                         onNodeSelect={id => {

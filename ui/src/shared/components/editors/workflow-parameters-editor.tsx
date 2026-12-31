@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../../../i18n';
 import {Arguments, Parameter, WorkflowSpec} from '../../models';
 import {KeyValueEditor} from './key-value-editor';
 
@@ -22,7 +23,7 @@ export function WorkflowParametersEditor<T extends WorkflowSpec>(props: {value: 
     return (
         <>
             <div className='white-box'>
-                <h5>Parameters</h5>
+                <h5>{tr('Parameters')}</h5>
                 <KeyValueEditor
                     keyValues={parameterKeyValues}
                     onChange={parameters => {

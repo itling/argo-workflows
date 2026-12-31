@@ -2,6 +2,7 @@ import {Select} from 'argo-ui/src/components/select/select';
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {Tooltip} from '../../../shared/components/tooltip';
 import {Parameter} from '../../../shared/models';
 
@@ -71,7 +72,7 @@ export function SuspendInputs(props: SuspendInputProps) {
         }
         return (
             <React.Fragment>
-                <h2>Modify parameters</h2>
+                <h2>{tr('Modify parameters')}</h2>
                 {parameters.map(renderFields)}
                 <br />
             </React.Fragment>
@@ -82,7 +83,7 @@ export function SuspendInputs(props: SuspendInputProps) {
         <div>
             {renderInputContentIfApplicable()}
             <br />
-            Are you sure you want to resume node {props.nodeId} ?
+            {tr('Are you sure you want to resume node')} {props.nodeId} ?
         </div>
     );
 }

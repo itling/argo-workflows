@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import * as React from 'react';
 
+import {tr} from '../../i18n';
 import {NODE_PHASE} from '../models';
 
 export function statusIconClasses(status: string): string {
@@ -27,5 +28,5 @@ export function statusIconClasses(status: string): string {
 }
 
 export function PhaseIcon({value}: {value: string}) {
-    return <i className={classNames('fa', statusIconClasses(value))} aria-hidden='true' />;
+    return <i className={classNames('fa', statusIconClasses(value))} title={tr(value)} aria-hidden='true' />;
 }

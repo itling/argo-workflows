@@ -5,6 +5,7 @@ import * as React from 'react';
 import {useContext, useEffect, useRef, useState} from 'react';
 import {RouteComponentProps} from 'react-router';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {openLinkWithKey} from '../shared/components/links';
@@ -86,7 +87,7 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
     const suspendButton =
         cronWorkflow && !cronWorkflow.spec.suspend
             ? {
-                  title: 'Suspend',
+                  title: tr('Suspend'),
                   iconClassName: 'fa fa-pause',
                   action: () =>
                       services.cronWorkflows
@@ -97,7 +98,7 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
                   disabled: !cronWorkflow || edited
               }
             : {
-                  title: 'Resume',
+                  title: tr('Resume'),
                   iconClassName: 'fa fa-play',
                   action: () =>
                       services.cronWorkflows
@@ -111,7 +112,7 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
     const getItems = () => {
         const items = [
             {
-                title: 'Submit',
+                title: tr('Submit'),
                 iconClassName: 'fa fa-plus',
                 disabled: edited,
                 action: () =>
@@ -122,7 +123,7 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
                         .catch(setError)
             },
             {
-                title: 'Update',
+                title: tr('Update'),
                 iconClassName: 'fa fa-save',
                 disabled: !edited,
                 action: () => {
@@ -141,18 +142,18 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
                             )
                         )
                         .then(resetCronWorkflow)
-                        .then(() => notifications.show({content: 'Updated', type: NotificationType.Success}))
+                        .then(() => notifications.show({content: tr('Updated'), type: NotificationType.Success}))
                         .then(() => setError(null))
                         .catch(setError);
                 }
             },
             suspendButton,
             {
-                title: 'Delete',
+                title: tr('Delete'),
                 iconClassName: 'fa fa-trash',
                 disabled: edited,
                 action: () => {
-                    popup.confirm('confirm', 'Are you sure you want to delete this cron workflow? (This also deletes all Workflows it spawned)').then(yes => {
+                    popup.confirm('confirm', tr('Are you sure you want to delete this cron workflow? (This also deletes all Workflows it spawned)')).then(yes => {
                         if (yes) {
                             services.cronWorkflows
                                 .delete(name, namespace)
@@ -164,7 +165,7 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
                 }
             },
             {
-                title: 'Share',
+                title: tr('Share'),
                 iconClassName: 'fa fa-share-alt',
                 action: () => setSidePanel('share')
             }
@@ -177,7 +178,7 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
             const icon: string = clusterScope ? 'fa fa-window-restore' : 'fa fa-window-maximize';
 
             const templateLink: Link = {
-                name: 'Open Workflow Template',
+                name: tr('Open Workflow Template'),
                 scope: 'workflow',
                 url
             };
@@ -194,17 +195,18 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
 
     return (
         <Page
-            title='Cron Workflow Details'
+            title={tr('Cron Workflow Details')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Cron Workflows', path: uiUrl('cron-workflows')},
+                    {title: tr('Cron Workflows'), path: uiUrl('cron-workflows')},
                     {title: namespace, path: uiUrl('cron-workflows/' + namespace)},
                     {title: name, path: uiUrl('cron-workflows/' + namespace + '/' + name)}
                 ],
                 actionMenu: {
                     items: getItems()
                 }
-            }}>
+            }}
+        >
             <>
                 <ErrorNotice error={error} />
                 {!cronWorkflow ? (
@@ -227,8 +229,8 @@ export function CronWorkflowDetails({match, location, history}: RouteComponentPr
                 <>
                     <ErrorNotice error={error} />
                     {!workflows ? (
-                        <ZeroState title='No completed cron workflows'>
-                            <p> You can create new cron workflows here or using the CLI. </p>
+                        <ZeroState title={tr('No completed cron workflows')}>
+                            <p> {tr('You can create new cron workflows here or using the CLI.')} </p>
                         </ZeroState>
                     ) : (
                         <WorkflowDetailsList workflows={workflows} columns={columns} />

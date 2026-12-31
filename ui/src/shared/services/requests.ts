@@ -2,6 +2,7 @@ import {Observable, Observer} from 'rxjs';
 import * as superagent from 'superagent';
 import {SuperAgentRequest} from 'superagent';
 
+import {tr} from '../../i18n';
 import {apiUrl, uiUrlWithParams} from '../base';
 
 function auth(req: SuperAgentRequest) {
@@ -49,16 +50,16 @@ export default {
             eventSource.onerror = () => {
                 switch (eventSource.readyState) {
                     case EventSource.CONNECTING:
-                        observer.error(new Error('Failed to connect to ' + url));
+                        observer.error(new Error(tr('Failed to connect to') + ' ' + url));
                         break;
                     case EventSource.OPEN:
-                        observer.error(new Error('Error in open connection to ' + url));
+                        observer.error(new Error(tr('Error in open connection to') + ' ' + url));
                         break;
                     case EventSource.CLOSED:
-                        observer.error(new Error('Connection closed to ' + url));
+                        observer.error(new Error(tr('Connection closed to') + ' ' + url));
                         break;
                     default:
-                        observer.error(new Error('Unknown error with ' + url));
+                        observer.error(new Error(tr('Unknown error with') + ' ' + url));
                 }
             };
 

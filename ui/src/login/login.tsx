@@ -2,6 +2,8 @@ import * as React from 'react';
 import {useState} from 'react';
 import {RouteComponentProps} from 'react-router';
 
+import {tr} from '../i18n';
+import {LanguageSwitch} from '../i18n/language-switch';
 import {uiUrl, uiUrlWithParams} from '../shared/base';
 import {deleteCookie, setCookie} from '../shared/cookie';
 import {useCollectEvent} from '../shared/use-collect-event';
@@ -15,8 +17,9 @@ export function Login({location, history}: RouteComponentProps<any>) {
     useCollectEvent('openedLogin');
     return (
         <div className='login'>
+            <LanguageSwitch />
             <div className='login__content show-for-large'>
-                <div className='login__text'>Let&#39;s get workflows running!</div>
+                <div className='login__text'>{tr("Let's get workflows running!")}</div>
                 <div className='argo__logo' />
             </div>
             <div className='login__box'>
@@ -27,55 +30,56 @@ export function Login({location, history}: RouteComponentProps<any>) {
                 <div className='login__box-content'>
                     <div className='white-box login__info-section'>
                         <p>
-                            It may not be necessary to be logged in to use Argo Workflows,
-                            <br /> it depends on how it is configured.
+                            {tr('It may not be necessary to be logged in to use Argo Workflows,')}
+                            <br /> {tr('it depends on how it is configured.')}
                         </p>
                         <p>
                             <a href='https://argo-workflows.readthedocs.io/en/latest/argo-server-auth-mode/' target='_blank' rel='noreferrer'>
-                                Learn more
+                                {tr('Learn more')}
                             </a>
                         </p>
                     </div>
                     <div className='white-box login__sso-section'>
                         <p>
-                            If your organisation has configured <b>single sign-on</b>:
+                            {tr('If your organisation has configured')} <b>{tr('single sign-on')}</b>:
                         </p>
                         <div>
                             <a className='argo-button argo-button--base-o' href={uiUrlWithParams('oauth2/redirect', redirect)}>
-                                <i className='fa fa-sign-in-alt' /> Login
+                                <i className='fa fa-sign-in-alt' /> {tr('Login')}
                             </a>
                         </div>
                     </div>
                     <div className='white-box login__token-section'>
                         <p>
-                            If your organisation has configured <b>client authentication</b>,
+                            {tr('If your organisation has configured')} <b>{tr('client authentication')}</b>,
                             <br />
-                            get your token following this instructions from{' '}
+                            {tr('get your token following this instructions from')}{' '}
                             <a href='https://argo-workflows.readthedocs.io/en/latest/access-token/#token-creation' target='_blank' rel='noreferrer'>
-                                here
+                                {tr('here')}
                             </a>{' '}
-                            and
+                            {tr('and')}
                             <br />
-                            paste in this box:
+                            {tr('paste in this box:')}
                         </p>
                         <div>
                             <textarea id='token' className='token-input' rows={4} value={token} onChange={e => setToken(e.target.value)} />
                         </div>
                         <div>
                             <a className='argo-button argo-button--base-o' href={uiUrl('')} onClick={() => setCookie('authorization', token)}>
-                                <i className='fa fa-sign-in-alt' /> Login
+                                <i className='fa fa-sign-in-alt' /> {tr('Login')}
                             </a>
                         </div>
                     </div>
                     <div className='white-box login__logout-section'>
-                        <p>Something wrong? Try logging out and logging back in:</p>
+                        <p>{tr('Something wrong? Try logging out and logging back in:')}</p>
                         <a
                             className='argo-button argo-button--base-o'
                             onClick={() => {
                                 deleteCookie('authorization');
                                 history.go(0);
-                            }}>
-                            <i className='fa fa-sign-out-alt' /> Logout
+                            }}
+                        >
+                            <i className='fa fa-sign-out-alt' /> {tr('Logout')}
                         </a>
                     </div>
                 </div>

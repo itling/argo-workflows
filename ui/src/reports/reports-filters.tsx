@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {DataLoaderDropdown} from '../shared/components/data-loader-dropdown';
 import {NamespaceFilter} from '../shared/components/namespace-filter';
 import {TagsInput} from '../shared/components/tags-input/tags-input';
@@ -47,7 +48,7 @@ export function ReportFilters({namespace, labels, onChange}: ReportFiltersProps)
         <div className='wf-filters-container'>
             <div className='row'>
                 <div className=' columns small-12 xlarge-12'>
-                    <p className='wf-filters-container__title'>Namespace</p>
+                    <p className='wf-filters-container__title'>{tr('Namespace')}</p>
                     <NamespaceFilter
                         value={namespace}
                         onChange={newNamespace => {
@@ -56,11 +57,11 @@ export function ReportFilters({namespace, labels, onChange}: ReportFiltersProps)
                     />
                 </div>
                 <div className=' columns small-12 xlarge-12'>
-                    <p className='wf-filters-container__title'>Labels</p>
-                    <TagsInput placeholder='Labels' tags={labels} onChange={newLabels => onChange(namespace, newLabels)} />
+                    <p className='wf-filters-container__title'>{tr('Labels')}</p>
+                    <TagsInput placeholder={tr('Labels')} tags={labels} onChange={newLabels => onChange(namespace, newLabels)} />
                 </div>
                 <div className=' columns small-12 xlarge-12'>
-                    <p className='wf-filters-container__title'>Workflow Template</p>
+                    <p className='wf-filters-container__title'>{tr('Workflow Template')}</p>
                     <DataLoaderDropdown
                         load={async () => {
                             const list = await services.workflowTemplate.list(namespace, []);
@@ -70,7 +71,7 @@ export function ReportFilters({namespace, labels, onChange}: ReportFiltersProps)
                     />
                 </div>
                 <div className=' columns small-12 xlarge-12'>
-                    <p className='wf-filters-container__title'>Cron Workflow</p>
+                    <p className='wf-filters-container__title'>{tr('Cron Workflow')}</p>
                     <DataLoaderDropdown
                         load={async () => {
                             const list = await services.cronWorkflows.list(namespace);
@@ -80,12 +81,12 @@ export function ReportFilters({namespace, labels, onChange}: ReportFiltersProps)
                     />
                 </div>
                 <div className=' columns small-12 xlarge-12'>
-                    <p className='wf-filters-container__title'>Phase</p>
+                    <p className='wf-filters-container__title'>{tr('Phase')}</p>
                     {[NODE_PHASE.SUCCEEDED, NODE_PHASE.ERROR, NODE_PHASE.FAILED].map(phase => (
                         <div key={phase}>
                             <label style={{marginRight: 10}}>
                                 <input type='radio' checked={phase === getPhase()} onChange={() => setPhase(phase)} style={{marginRight: 5}} />
-                                {phase}
+                                {tr(phase)}
                             </label>
                         </div>
                     ))}

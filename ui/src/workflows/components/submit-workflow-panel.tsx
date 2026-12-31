@@ -2,6 +2,7 @@ import {Select} from 'argo-ui/src/components/select/select';
 import {History} from 'history';
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 
+import {tr} from '../../i18n';
 import {uiUrl} from '../../shared/base';
 import {ArtifactsInput, ArtifactUploadResponse} from '../../shared/components/artifacts-input';
 import {ErrorNotice} from '../../shared/components/error-notice';
@@ -116,7 +117,7 @@ export function SubmitWorkflowPanel(props: Props) {
 
     return (
         <>
-            <h4>Submit Workflow</h4>
+            <h4>{tr('Submit Workflow')}</h4>
             <h5>
                 {props.namespace}/{props.name}
             </h5>
@@ -124,12 +125,12 @@ export function SubmitWorkflowPanel(props: Props) {
             <div className='white-box'>
                 {props.onNamespaceChange && (
                     <div key='namespace' style={{marginBottom: 25}}>
-                        <label>Namespace</label>
+                        <label>{tr('Namespace')}</label>
                         <TextInput value={props.namespace} onChange={props.onNamespaceChange} />
                     </div>
                 )}
-                <div key='entrypoint' title='Entrypoint' style={{marginBottom: 25}}>
-                    <label>Entrypoint</label>
+                <div key='entrypoint' title={tr('Entrypoint')} style={{marginBottom: 25}}>
+                    <label>{tr('Entrypoint')}</label>
                     <Select
                         value={entrypoint}
                         options={templateOptions}
@@ -141,13 +142,13 @@ export function SubmitWorkflowPanel(props: Props) {
                     />
                 </div>
                 <div key='parameters' style={{marginBottom: 25}}>
-                    <label>Parameters</label>
+                    <label>{tr('Parameters')}</label>
                     {workflowParameters.length > 0 && <ParametersInput parameters={workflowParameters} onChange={setWorkflowParameters} />}
                     {parameters.length > 0 && <ParametersInput parameters={parameters} onChange={setParameters} />}
                     {workflowParameters.length === 0 && parameters.length === 0 ? (
                         <>
                             <br />
-                            <label>No parameters</label>
+                            <label>{tr('No parameters')}</label>
                         </>
                     ) : (
                         <></>
@@ -155,7 +156,7 @@ export function SubmitWorkflowPanel(props: Props) {
                 </div>
                 {props.workflowArtifacts && props.workflowArtifacts.length > 0 && (
                     <div key='artifacts' style={{marginBottom: 25}}>
-                        <label>Input Artifacts</label>
+                        <label>{tr('Input Artifacts')}</label>
                         {props.workflowArtifacts.map(artifact => (
                             <div key={artifact.name} style={{marginTop: 10}}>
                                 <label style={{fontWeight: 'normal', fontSize: '0.9em'}}>{artifact.name}</label>
@@ -167,18 +168,22 @@ export function SubmitWorkflowPanel(props: Props) {
                                     onUploadComplete={response => handleArtifactUpload(artifact.name, response)}
                                     onError={err => handleArtifactUploadError(artifact.name, err)}
                                 />
-                                {uploadedArtifacts[artifact.name] && <small style={{color: 'green'}}>✓ Uploaded: {uploadedArtifacts[artifact.name].key}</small>}
+                                {uploadedArtifacts[artifact.name] && (
+                                    <small style={{color: 'green'}}>
+                                        {tr('✓ Uploaded:')} {uploadedArtifacts[artifact.name].key}
+                                    </small>
+                                )}
                             </div>
                         ))}
                     </div>
                 )}
                 <div key='labels' style={{marginBottom: 25}}>
-                    <label>Labels</label>
+                    <label>{tr('Labels')}</label>
                     <TagsInput tags={labels} onChange={setLabels} />
                 </div>
                 <div key='submit'>
                     <button onClick={submit} className='argo-button argo-button--base' disabled={isSubmitting || uploadingArtifacts.size > 0}>
-                        <i className='fa fa-plus' /> {isSubmitting ? 'Loading...' : uploadingArtifacts.size > 0 ? 'Uploading...' : 'Submit'}
+                        <i className='fa fa-plus' /> {isSubmitting ? tr('Loading...') : uploadingArtifacts.size > 0 ? tr('Uploading...') : tr('Submit')}
                     </button>
                 </div>
             </div>

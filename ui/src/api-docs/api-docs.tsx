@@ -1,6 +1,7 @@
 import {Page} from 'argo-ui/src/components/page/page';
 import * as React from 'react';
 
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ZeroState} from '../shared/components/zero-state';
 import {useCollectEvent} from '../shared/use-collect-event';
@@ -12,26 +13,27 @@ export function ApiDocs() {
             title='Swagger'
             toolbar={{
                 breadcrumbs: [{title: 'Swagger', path: uiUrl('apidocs')}]
-            }}>
+            }}
+        >
             <ZeroState title='Swagger'>
                 <p>
-                    Download the{' '}
+                    {tr('Download the')}{' '}
                     <a href={uiUrl('assets/openapi-spec/swagger.json')} download>
-                        Open API / Swagger spec
+                        {tr('Open API / Swagger spec')}
                     </a>
                     .
                 </p>
                 <p>
-                    Download the{' '}
+                    {tr('Download the')}{' '}
                     <a href={uiUrl('assets/jsonschema/schema.json')} download>
-                        JSON schema
+                        {tr('JSON schema')}
                     </a>
                     .
                 </p>
                 <p>
-                    View the interactive Swagger UI{' '}
+                    {tr('View the interactive Swagger UI')}{' '}
                     <a href='https://argo-workflows.readthedocs.io/en/latest/swagger/' target='_blank' rel='noreferrer'>
-                        in the Documentation
+                        {tr('in the Documentation')}
                     </a>
                     .
                 </p>

@@ -3,6 +3,7 @@ import {Tabs} from 'argo-ui/src/components/tabs/tabs';
 import * as React from 'react';
 import {useState} from 'react';
 
+import {tr} from '../i18n';
 import {Node} from '../shared/components/graph/types';
 import {Sensor} from '../shared/models';
 import {EventsPanel} from '../workflows/components/events-panel';
@@ -40,12 +41,12 @@ export function SensorSidePanel({
                         onTabSelected={setLogTab}
                         tabs={[
                             {
-                                title: 'LOGS',
+                                title: tr('LOGS'),
                                 key: 'logs',
                                 content: <SensorLogsViewer namespace={namespace} selectedTrigger={selectedTrigger} sensor={sensor} onClick={onTriggerClicked} />
                             },
                             {
-                                title: 'EVENTS',
+                                title: tr('EVENTS'),
                                 key: 'events',
                                 content: <EventsPanel kind='Sensor' namespace={namespace} name={sensor.metadata.name} />
                             }

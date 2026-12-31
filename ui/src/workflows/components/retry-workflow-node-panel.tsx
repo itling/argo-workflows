@@ -1,6 +1,7 @@
 import {Checkbox} from 'argo-ui/src/components/checkbox';
 import React, {useState} from 'react';
 
+import {tr} from '../../i18n';
 import {ErrorNotice} from '../../shared/components/error-notice';
 import {getValueFromParameter, ParametersInput} from '../../shared/components/parameters-input';
 import {Tooltip} from '../../shared/components/tooltip';
@@ -43,18 +44,18 @@ export function RetryWorkflowNode(props: Props) {
 
     return (
         <div style={{padding: 16}}>
-            <h4>Retry Node</h4>
+            <h4>{tr('Retry Node')}</h4>
             <h5>
                 {props.workflow.metadata.namespace}/{props.nodeId}
             </h5>
 
-            <p>Note: Retrying this node will re-execute this node and all downstream nodes.</p>
+            <p>{tr('Note: Retrying this node will re-execute this node and all downstream nodes.')}</p>
 
             {error && <ErrorNotice error={error} />}
             <div className='white-box' style={{overflow: 'auto', maxHeight: '55vh'}}>
                 {/* Override Parameters */}
                 <div key='override-parameters' style={{marginBottom: 25}}>
-                    <label>Override Parameters</label>
+                    <label>{tr('Override Parameters')}</label>
                     <div className='columns small-9'>
                         <Checkbox checked={overrideParameters} onChange={setOverrideParameters} />
                     </div>
@@ -62,13 +63,13 @@ export function RetryWorkflowNode(props: Props) {
 
                 {overrideParameters && (
                     <div key='parameters' style={{marginBottom: 25}}>
-                        <label>Parameters</label>
+                        <label>{tr('Parameters')}</label>
                         {workflowParameters.length > 0 ? (
                             <ParametersInput parameters={workflowParameters} onChange={setWorkflowParameters} />
                         ) : (
                             <>
                                 <br />
-                                <label>No parameters</label>
+                                <label>{tr('No parameters')}</label>
                             </>
                         )}
                     </div>
@@ -77,8 +78,8 @@ export function RetryWorkflowNode(props: Props) {
                 {/* Restart Successful */}
                 <div key='restart-successful' style={{marginBottom: 25}}>
                     <label>
-                        Restart Successful{' '}
-                        <Tooltip content='Leaving this box unchecked avoids re-running nodes that have run successfully before'>
+                        {tr('Restart Successful')}{' '}
+                        <Tooltip content={tr('Leaving this box unchecked avoids re-running nodes that have run successfully before')}>
                             <i className='fa fa-question-circle' style={{marginLeft: 4}} />
                         </Tooltip>
                     </label>
@@ -90,7 +91,7 @@ export function RetryWorkflowNode(props: Props) {
                 {/* Retry button */}
                 <div key='retry'>
                     <button onClick={submit} className='argo-button argo-button--base'>
-                        <i className='fa fa-undo-alt' /> Retry
+                        <i className='fa fa-undo-alt' /> {tr('Retry')}
                     </button>
                 </div>
             </div>

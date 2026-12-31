@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {CSSProperties, useEffect, useState} from 'react';
 
+import {tr} from '../../i18n';
 import {Notice} from './notice';
 import {PhaseIcon} from './phase-icon';
 
@@ -43,13 +44,13 @@ export function ErrorNotice(props: {style?: CSSProperties; error: Error & {respo
     return (
         <Notice {...props.style}>
             <span>
-                <PhaseIcon value='Error' /> {error.message || 'Unknown error. Open your browser error console for more information.'}
+                <PhaseIcon value='Error' /> {error.message || tr('Unknown error. Open your browser error console for more information.')}
                 {error.response && error.response.body && error.response.body.message && ': ' + error.response.body.message}
             </span>
             {reload && (
                 <span>
                     <a onClick={() => reload()}>
-                        <i className='fa fa-redo' /> Reload
+                        <i className='fa fa-redo' /> {tr('Reload')}
                     </a>{' '}
                     {timeLeft}s
                 </span>

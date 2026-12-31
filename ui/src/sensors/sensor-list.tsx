@@ -6,6 +6,7 @@ import {useContext, useEffect, useRef, useState} from 'react';
 import {Link, RouteComponentProps} from 'react-router-dom';
 
 import {ID} from '../event-flow/id';
+import {tr} from '../i18n';
 import {uiUrl} from '../shared/base';
 import {ErrorNotice} from '../shared/components/error-notice';
 import {Node} from '../shared/components/graph/types';
@@ -28,7 +29,7 @@ import {statusIconClasses} from './utils';
 
 const learnMore = (
     <a href='https://argoproj.github.io/argo-events/concepts/sensor/' target='_blank' rel='noreferrer'>
-        Learn more
+        {tr('Learn more')}
     </a>
 );
 
@@ -95,31 +96,32 @@ export function SensorList({match, location, history}: RouteComponentProps<any>)
 
     return (
         <Page
-            title='Sensors'
+            title={tr('Sensors')}
             toolbar={{
                 breadcrumbs: [
-                    {title: 'Sensors', path: uiUrl('sensors')},
+                    {title: tr('Sensors'), path: uiUrl('sensors')},
                     {title: namespace, path: uiUrl('sensors/' + namespace)}
                 ],
                 actionMenu: {
                     items: [
                         {
-                            title: 'Create New Sensor',
+                            title: tr('Create New Sensor'),
                             iconClassName: 'fa fa-plus',
                             action: () => setSidePanel(true)
                         }
                     ]
                 },
                 tools: [<NamespaceFilter key='namespace-filter' value={namespace} onChange={setNamespace} extraNamespaces={nsUtils.getUniqueNamespaces(sensors)} />]
-            }}>
+            }}
+        >
             <ErrorNotice error={error} />
             {loading && <Loading />}
             {zeroState && (
-                <ZeroState title='No sensors'>
+                <ZeroState title={tr('No sensors')}>
                     <p>
-                        A sensor defines what actions to trigger when certain events occur. Typical events are a Git push, a file dropped into a bucket, or a message on a queue or
-                        topic. Typical triggers are start a workflow, creating a Kubernetes resource, or sending a message to another queue or topic. Each sensor listens for events
-                        from the event bus, checks to see if they&apos;re the right one, and then triggers some actions.
+                        {tr(
+                            "A sensor defines what actions to trigger when certain events occur. Typical events are a Git push, a file dropped into a bucket, or a message on a queue or topic. Typical triggers are start a workflow, creating a Kubernetes resource, or sending a message to another queue or topic. Each sensor listens for events from the event bus, checks to see if they're the right one, and then triggers some actions."
+                        )}
                     </p>
                     <p>{learnMore}.</p>
                 </ZeroState>
@@ -129,18 +131,19 @@ export function SensorList({match, location, history}: RouteComponentProps<any>)
                     <div className='argo-table-list'>
                         <div className='row argo-table-list__head'>
                             <div className='columns small-1' />
-                            <div className='columns small-4'>NAME</div>
-                            <div className='columns small-3'>NAMESPACE</div>
+                            <div className='columns small-4'>{tr('NAME')}</div>
+                            <div className='columns small-3'>{tr('NAMESPACE')}</div>
                             <div className='columns small-2'>
-                                CREATED <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
+                                {tr('CREATED')} <TimestampSwitch storedDisplayISOFormat={storedDisplayISOFormat} setStoredDisplayISOFormat={setStoredDisplayISOFormat} />
                             </div>
-                            <div className='columns small-2'>LOGS</div>
+                            <div className='columns small-2'>{tr('LOGS')}</div>
                         </div>
                         {sensors.map(s => (
                             <Link
                                 className='row argo-table-list__row'
                                 key={`${s.metadata.namespace}/${s.metadata.name}`}
-                                to={uiUrl(`sensors/${s.metadata.namespace}/${s.metadata.name}`)}>
+                                to={uiUrl(`sensors/${s.metadata.namespace}/${s.metadata.name}`)}
+                            >
                                 <div className='columns small-1'>
                                     <i className={classNames('fa', statusIconClasses(s.status != null ? s.status.conditions : [], 'fa-satellite-dish'))} aria-hidden='true' />
                                 </div>
@@ -154,7 +157,8 @@ export function SensorList({match, location, history}: RouteComponentProps<any>)
                                         onClick={e => {
                                             e.preventDefault();
                                             setSelectedNode(`${s.metadata.namespace}/Sensor/${s.metadata.name}`);
-                                        }}>
+                                        }}
+                                    >
                                         <i className='fa fa-bars' />
                                     </div>
                                 </div>
@@ -162,7 +166,7 @@ export function SensorList({match, location, history}: RouteComponentProps<any>)
                         ))}
                     </div>
                     <Footnote>
-                        <a onClick={() => navigation.goto(uiUrl('event-flow/' + namespace))}>Show event-flow page</a>
+                        <a onClick={() => navigation.goto(uiUrl('event-flow/' + namespace))}>{tr('Show event-flow page')}</a>
                     </Footnote>
                 </>
             )}

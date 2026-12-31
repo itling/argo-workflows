@@ -4,6 +4,10 @@ import {expect, test} from '../fixtures/test';
 // Exercises the login page itself, so it must start unauthenticated.
 test.use({storageState: {cookies: [], origins: []}});
 
+test.beforeEach(async ({page}) => {
+    await page.addInitScript(() => localStorage.setItem('argo-workflows.ui.language', 'en'));
+});
+
 test('logs in with a client token and lands on the workflows list', async ({page, loginPage}) => {
     await loginPage.goto();
     await loginPage.loginWithToken(bearer());

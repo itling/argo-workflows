@@ -2,6 +2,7 @@ import {NotificationType} from 'argo-ui/src/components/notifications/notificatio
 import * as React from 'react';
 import {useContext, useMemo} from 'react';
 
+import {tr} from '../../../i18n';
 import {Context} from '../../../shared/context';
 import {isArchivedWorkflow, isWorkflowInCluster, Workflow} from '../../../shared/models';
 import {services} from '../../../shared/services';
@@ -36,7 +37,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
                 iconClassName: action.iconClassName,
                 isDisabled: props.disabledActions[actionName],
                 action: async () => {
-                    const confirmed = await popup.confirm('Confirm', `Are you sure you want to ${action.title.toLowerCase()} all selected workflows?`);
+                    const confirmed = await popup.confirm(tr('Confirm'), tr('Are you sure you want to {} all selected workflows?', tr(action.title).toLowerCase()));
                     if (!confirmed) {
                         return;
                     }
@@ -46,7 +47,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
                         // check if there are archived workflows to delete
                         for (const entry of props.selectedWorkflows) {
                             if (isArchivedWorkflow(entry[1])) {
-                                deleteArchived = await popup.confirm('Confirm', 'Do you also want to delete them from the Archived Workflows database?');
+                                deleteArchived = await popup.confirm(tr('Confirm'), tr('Do you also want to delete them from the Archived Workflows database?'));
                                 break;
                             }
                         }
@@ -56,7 +57,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
 
                     props.clearSelection();
                     notifications.show({
-                        content: `Performed '${action.title}' on selected workflows.`,
+                        content: tr("Performed '{}' on selected workflows.", tr(action.title)),
                         type: NotificationType.Success
                     });
                     props.loadWorkflows();
@@ -75,7 +76,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
                     promises.push(
                         services.workflows.delete(wf.metadata.name, wf.metadata.namespace).catch(reason =>
                             notifications.show({
-                                content: `Unable to delete workflow ${wf.metadata.name} in the cluster: ${reason.toString()}`,
+                                content: tr('Unable to delete workflow {} in the cluster: {}', wf.metadata.name, reason.toString()),
                                 type: NotificationType.Error
                             })
                         )
@@ -85,7 +86,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
                     promises.push(
                         services.workflows.deleteArchived(wf.metadata.uid, wf.metadata.namespace).catch(reason =>
                             notifications.show({
-                                content: `Unable to delete workflow ${wf.metadata.name} in database: ${reason.toString()}`,
+                                content: tr('Unable to delete workflow {} in database: {}', wf.metadata.name, reason.toString()),
                                 type: NotificationType.Error
                             })
                         )
@@ -95,7 +96,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
                 promises.push(
                     action(wf).catch(reason => {
                         notifications.show({
-                            content: `Unable to ${title} workflow: ${reason.content.toString()}`,
+                            content: tr('Unable to {} workflow: {}', tr(title), reason.content.toString()),
                             type: NotificationType.Error
                         });
                     })
@@ -107,20 +108,18 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
 
     return (
         <div className={`workflows-toolbar ${numberSelected === 0 ? 'hidden' : ''}`}>
-            <div className='workflows-toolbar__count'>
-                {numberSelected === 0 ? 'No' : numberSelected}
-                &nbsp;workflow{numberSelected === 1 ? '' : 's'} selected
-            </div>
+            <div className='workflows-toolbar__count'>{tr(numberSelected === 1 ? '{} workflow selected' : '{} workflows selected', numberSelected)}</div>
             <div className='workflows-toolbar__actions'>
                 {operations.map(operation => {
                     return (
                         <button
-                            key={operation.title}
+                            key={tr(operation.title)}
                             onClick={operation.action}
                             className={`workflows-toolbar__actions--${operation.title} workflows-toolbar__actions--action`}
-                            disabled={numberSelected === 0 || operation.isDisabled}>
+                            disabled={numberSelected === 0 || operation.isDisabled}
+                        >
                             <i className={operation.iconClassName} />
-                            &nbsp;{operation.title}
+                            &nbsp;{tr(operation.title)}
                         </button>
                     );
                 })}

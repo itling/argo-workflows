@@ -14,6 +14,8 @@ import cronWorkflows from './cron-workflows';
 import eventflow from './event-flow';
 import eventSources from './event-sources';
 import help from './help';
+import {tr} from './i18n';
+import {LanguageSwitch} from './i18n/language-switch';
 import login from './login';
 import {ModalSwitch} from './modals/modal-switch';
 import plugins from './plugins';
@@ -55,7 +57,7 @@ export function AppRouter({popupManager, history, notificationsManager}: {popupM
     const [navBarBackgroundColor, setNavBarBackgroundColor] = useState<string>();
     const setError = (error: Error) => {
         notificationsManager.show({
-            content: 'Failed to load version/info ' + error,
+            content: tr('Failed to load version/info') + ' ' + error,
             type: NotificationType.Error
         });
     };
@@ -98,72 +100,78 @@ export function AppRouter({popupManager, history, notificationsManager}: {popupM
                         navBarStyle={{backgroundColor: navBarBackgroundColor}}
                         navItems={[
                             {
-                                title: 'Workflows',
+                                title: tr('Workflows'),
                                 path: workflowsUrl + namespaceSuffix,
                                 iconClassName: 'fa fa-stream'
                             },
                             {
-                                title: 'Workflow Templates',
+                                title: tr('Workflow Templates'),
                                 path: workflowTemplatesUrl + namespaceSuffix,
                                 iconClassName: 'fa fa-window-maximize'
                             },
                             {
-                                title: 'Cluster Workflow Templates',
+                                title: tr('Cluster Workflow Templates'),
                                 path: clusterWorkflowTemplatesUrl,
                                 iconClassName: 'fa fa-window-restore'
                             },
                             {
-                                title: 'Cron Workflows',
+                                title: tr('Cron Workflows'),
                                 path: cronWorkflowsUrl + namespaceSuffix,
                                 iconClassName: 'fa fa-clock'
                             },
                             {
-                                title: 'Event Flow',
+                                title: tr('Event Flow'),
                                 path: eventFlowUrl + namespaceSuffix,
                                 iconClassName: 'fa fa-broadcast-tower'
                             },
                             {
-                                title: 'Event Sources',
+                                title: tr('Event Sources'),
                                 path: eventSourceUrl + namespaceSuffix,
                                 iconClassName: 'fas fa-bolt'
                             },
                             {
-                                title: 'Sensors',
+                                title: tr('Sensors'),
                                 path: sensorUrl + namespaceSuffix,
                                 iconClassName: 'fa fa-satellite-dish'
                             },
                             {
-                                title: 'Workflow Event Bindings',
+                                title: tr('Workflow Event Bindings'),
                                 path: workflowsEventBindingsUrl + namespaceSuffix,
                                 iconClassName: 'fa fa-link'
                             },
                             {
-                                title: 'Reports',
+                                title: tr('Reports'),
                                 path: reportsUrl + namespaceSuffix,
                                 iconClassName: 'fa fa-chart-bar'
                             },
                             {
-                                title: 'User Info',
+                                title: tr('User Info'),
                                 path: userInfoUrl,
                                 iconClassName: 'fa fa-user-alt'
                             },
                             {
-                                title: 'API Docs',
+                                title: tr('API Docs'),
                                 path: apiDocsUrl,
                                 iconClassName: 'fa fa-code'
                             },
                             {
-                                title: 'Plugins',
+                                title: tr('Plugins'),
                                 path: pluginsUrl,
                                 iconClassName: 'fa fa-puzzle-piece'
                             },
                             {
-                                title: 'Help',
+                                title: tr('Help'),
                                 path: helpUrl,
                                 iconClassName: 'fa fa-question-circle'
                             }
                         ]}
-                        version={() => <>{version ? version.version : 'unknown'}</>}>
+                        version={() => (
+                            <>
+                                {version ? version.version : 'unknown'}
+                                <LanguageSwitch />
+                            </>
+                        )}
+                    >
                         <Notifications notifications={notificationsManager.notifications} />
                         <ErrorBoundary>
                             <Switch>

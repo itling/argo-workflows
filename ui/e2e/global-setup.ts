@@ -60,6 +60,7 @@ export default async function globalSetup(): Promise<void> {
             {
                 origin: url.origin,
                 localStorage: [
+                    {name: 'argo-workflows.ui.language', value: 'en'},
                     {name: 'modal/ftu', value: '"dismissed"'},
                     {name: 'modal/version', value: JSON.stringify(version)}
                 ]

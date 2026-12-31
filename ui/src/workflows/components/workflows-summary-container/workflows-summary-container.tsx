@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 
+import {tr} from '../../../i18n';
 import {Tooltip} from '../../../shared/components/tooltip';
 import {Workflow} from '../../../shared/models';
 
@@ -22,34 +23,34 @@ export function WorkflowsSummaryContainer(props: {workflows: Workflow[]}) {
     return (
         <div className='wf-summary-container'>
             <p className='wf-summary-container__title'>
-                Workflows Summary{' '}
-                <Tooltip content='Only workflows in view are summarized'>
+                {tr('Workflows Summary')}{' '}
+                <Tooltip content={tr('Only workflows in view are summarized')}>
                     <i className='fa fa-info-circle' />
                 </Tooltip>
             </p>
             <div className='row'>
                 <div className='columns small-12 xlarge-12'>
-                    <span className='wf-summary-container__text'>Running workflows &nbsp;</span>
+                    <span className='wf-summary-container__text'>{tr('Running workflows')}</span>
                     <span className='wf-summary-container__running'>{wfSummary && wfSummary.Running ? wfSummary.Running : 0}</span>
                 </div>
             </div>
             <div className='row'>
                 <div className='columns small-12 xlarge-6'>
-                    <span className='wf-summary-container__subtext'>Pending &nbsp;</span>
+                    <span className='wf-summary-container__subtext'>{tr('Pending')}</span>
                     <span className='wf-summary-container__others'>{wfSummary && wfSummary.Pending ? wfSummary.Pending : 0}</span>
                 </div>
                 <div className='columns small-12 xlarge-6'>
-                    <span className='wf-summary-container__subtext'>Succeeded &nbsp;</span>
+                    <span className='wf-summary-container__subtext'>{tr('Succeeded')}</span>
                     <span className='wf-summary-container__others'>{wfSummary && wfSummary.Succeeded ? wfSummary.Succeeded : 0}</span>
                 </div>
             </div>
             <div className='row'>
                 <div className='columns small-12 xlarge-6'>
-                    <span className='wf-summary-container__subtext'>Failed &nbsp;</span>
+                    <span className='wf-summary-container__subtext'>{tr('Failed')}</span>
                     <span className='wf-summary-container__others'>{wfSummary && wfSummary.Failed ? wfSummary.Failed : 0}</span>
                 </div>
                 <div className='columns small-12 xlarge-6'>
-                    <span className='wf-summary-container__subtext'>Error &nbsp;</span>
+                    <span className='wf-summary-container__subtext'>{tr('Error')}</span>
                     <span className='wf-summary-container__others'>{wfSummary && wfSummary.Error ? wfSummary.Error : 0}</span>
                 </div>
             </div>
